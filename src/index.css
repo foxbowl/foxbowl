@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@import "./styles/globals.css";
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Horizontal-scroll guard belongs on html/body, not on an inner div — an
+   inner element with `overflow-x: hidden` computes its own overflow-y to
+   `auto` per the CSS spec, silently turning it into its own scroll
+   container. That broke `window` scrolling entirely (Lenis, ScrollTrigger,
+   and the header's scroll-position tracking all read `window`/document
+   scroll, which never moved), so it has to be clipped up here instead. */
+html, body {
+  overflow-x: hidden;
+}
