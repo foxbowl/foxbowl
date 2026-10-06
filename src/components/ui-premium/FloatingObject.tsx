@@ -58,10 +58,17 @@ export function FloatingObject({
     const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
     camera.position.z = 4;
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    } catch {
+      // WebGL unavailable or context limit reached — purely decorative, skip.
+      return;
+    }
+    const canvas = renderer.domElement;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(size, size);
-    wrap.appendChild(renderer.domElement);
+    wrap.appendChild(canvas);
 
     const keyLight = new THREE.DirectionalLight(0xffffff, 1.6);
     keyLight.position.set(3, 4, 5);
@@ -78,9 +85,9 @@ export function FloatingObject({
     scene.add(mesh);
 
     let frameId = 0;
-    const clock = new THREE.Clock();
+    const start = performance.now();
     const animate = () => {
-      const t = clock.getElapsedTime();
+      const t = (performance.now() - start) / 1000;
       mesh.rotation.x = t * 0.3 * speed;
       mesh.rotation.y = t * 0.4 * speed;
       mesh.position.y = Math.sin(t * 0.6 * speed) * 0.15;
@@ -94,7 +101,8 @@ export function FloatingObject({
       geometry.dispose();
       material.dispose();
       renderer.dispose();
-      wrap.removeChild(renderer.domElement);
+      renderer.forceContextLoss();
+      canvas.parentNode?.removeChild(canvas);
     };
   }, [shape, color, size, speed]);
 

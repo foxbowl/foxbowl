@@ -195,6 +195,7 @@ export function BrandJourney() {
       scrub: 0.8,
       pin: true,
       anticipatePin: 1,
+      pinSpacing: true,
       onUpdate: (self) => {
         const z = 6 - self.progress * (6 - (BEATS[3].z - 5));
         camera.position.z = z;
@@ -249,7 +250,7 @@ export function BrandJourney() {
       window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", onMouseMove);
       cancelAnimationFrame(frameId);
-      st.kill();
+      st.kill(true);
       [seedGeo, kernelGeo, emberGeo, packGeo].forEach((g) => g.dispose());
       [seedMat, kernelMat, packMat].forEach((m) => m.dispose());
       embers.forEach((m) => {
@@ -262,7 +263,8 @@ export function BrandJourney() {
       (shadow.material as THREE.MeshBasicMaterial).map?.dispose();
       (shadow.material as THREE.Material).dispose();
       renderer.dispose();
-      wrap.removeChild(renderer.domElement);
+      renderer.forceContextLoss();
+      renderer.domElement.parentNode?.removeChild(renderer.domElement);
     };
   }, []);
 
