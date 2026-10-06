@@ -20,6 +20,7 @@ import { motion, useScroll, useSpring } from "motion/react";
 import { useLenis } from "./hooks/useLenis";
 import { ProductSelectionProvider } from "./context/ProductSelectionContext";
 
+
 function ScrollToTop() {
   const [location] = useLocation();
 
