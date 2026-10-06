@@ -1,4 +1,6 @@
-import { Route, Switch } from "wouter";
+import { useEffect } from "react";
+import { Route, Switch, useLocation } from "wouter";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
 import { BrandJourney } from "./components/BrandJourney";
@@ -17,6 +19,19 @@ import { Recipe } from "./components/Recipe";
 import { motion, useScroll, useSpring } from "motion/react";
 import { useLenis } from "./hooks/useLenis";
 import { ProductSelectionProvider } from "./context/ProductSelectionContext";
+
+function ScrollToTop() {
+  const [location] = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 50);
+  }, [location]);
+
+  return null;
+}
 
 function LandingPage() {
   return (
@@ -62,6 +77,7 @@ export default function App() {
 
       {/* Global Context Provider / Switch Wrapper */}
       <div className="relative z-10">
+        <ScrollToTop />
         <Switch>
           <Route path="/" component={LandingPage} />
           <Route path="/shop" component={Shop} />

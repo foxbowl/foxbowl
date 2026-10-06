@@ -250,7 +250,10 @@ export function BrandJourney() {
       window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", onMouseMove);
       cancelAnimationFrame(frameId);
-      st.kill(true);
+      if (st) {
+        st.revert();
+        st.kill();
+      }
       [seedGeo, kernelGeo, emberGeo, packGeo].forEach((g) => g.dispose());
       [seedMat, kernelMat, packMat].forEach((m) => m.dispose());
       embers.forEach((m) => {
