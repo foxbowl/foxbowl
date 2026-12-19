@@ -1,9 +1,28 @@
 {
+  "buildCommand": "npm run build:vercel",
+  "outputDirectory": "dist",
   "trailingSlash": false,
   "redirects": [
-    { "source": "/recipe", "destination": "/recipes", "permanent": true },
-    { "source": "/product", "destination": "/shop", "permanent": true },
-    { "source": "/products", "destination": "/shop", "permanent": true },
-    { "source": "/recipes/cheese-mania-makhana", "destination": "/recipes", "permanent": true }
-  ]
+    {
+      "source": "/recipe",
+      "destination": "/recipes",
+      "permanent": true
+    },
+    {
+      "source": "/product",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/products",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/recipes/cheese-mania-makhana",
+      "destination": "/recipes",
+      "permanent": true
+    }
+  ],
+  "installCommand": "npm ci --ignore-scripts"
 }
