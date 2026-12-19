@@ -1,0 +1,256 @@
+
+.range-hero {
+  background: radial-gradient(ellipse 48% 65% at 70% 55%, #ffcc89, transparent), #fff1df;
+  color: #4b1909;
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 86px 0 74px;
+}
+.range-inner {
+  width: min(94vw, 166svh, 1580px);
+  margin: auto;
+  display: grid;
+  grid-template-columns: 36% 64%;
+  align-items: center;
+  container-type: inline-size;
+}
+.range-copy { position: relative; z-index: 1 }
+.range-copy h1 {
+  font: 700 6.55cqw/.94 'Fredoka Variable', sans-serif;
+  letter-spacing: -.029em;
+  white-space: nowrap;
+}
+.range-copy h1 span,.range-copy svg { color: #ed5100 }
+.range-copy svg { width: 63%; margin: .5cqw 0 1.7cqw }
+.range-copy p { font-size: clamp(15px,1.68cqw,28px); letter-spacing: -.04em; font-weight: 550 }
+.range-copy a {
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  margin-top: 2cqw;
+  background: #4b1909;
+  color: white;
+  padding: .8em 1.45em;
+  border-radius: 4em;
+  font-size: clamp(15px,1.48cqw,24px);
+  font-weight: 700;
+}
+.range-copy a:hover { background: #a33500 }
+.range-scroll { position: absolute; bottom: 14px; justify-self: center; font-size: 14px; text-align: center }
+.range-scroll span { display:block; font-size: 30px; line-height: 1.1 }
+.range-art { position: relative; aspect-ratio: 1.48; pointer-events: none }
+.range-shadow {
+  content: ''; position: absolute; inset: 80% -5% 3% 0;
+  background: radial-gradient(ellipse, #88390861, transparent 68%);
+}
+.range-item, .range-garnish, .range-puff { position: absolute }
+.range-item { filter: drop-shadow(.75cqw .95cqw .6cqw #662a072f); width: 42% }
+.range-item img { width: 100% }
+/* Frame each original square packshot independently so its label stays intact. */
+.range-item:nth-child(1) { left: -4%; top: 5%; --tilt: -11deg }
+.range-item:nth-child(1) img { clip-path: polygon(21% 4%, 35% 5.5%, 52% 6%, 68% 5.5%, 83% 4%, 81% 18%, 80% 50%, 82% 87%, 52% 86%, 21% 87%, 23.5% 60%, 23.5% 35%, 22.5% 16%) }
+.range-item:nth-child(2) { left: 18%; top: 0; --tilt: -4deg }
+.range-item:nth-child(2) img { clip-path: polygon(18% 4%, 32% 5%, 50% 5.5%, 66% 5%, 80% 4%, 78% 20%, 77% 54%, 79% 89%, 20% 89%, 21% 52%, 20% 19%) }
+.range-item:nth-child(3) { left: 40%; top: -3%; --tilt: 4deg }
+.range-item:nth-child(3) img { clip-path: polygon(8% 9%, 70% 9%, 67% 37%, 66% 95%, 10% 95%, 11% 53%) }
+.range-item:nth-child(4) { left: 58%; top: 6%; --tilt: 11deg; width: 38% }
+.range-item:nth-child(4) img { clip-path: polygon(14% 3%, 30% 5%, 50% 5.5%, 70% 5%, 86% 3%, 84% 19%, 83% 50%, 84% 83%, 86% 97%, 67% 96%, 50% 95%, 30% 96%, 15% 97%, 17% 66%, 17% 30%) }
+.range-item:nth-child(5) { width: 34%; top: 42%; left: 12% }
+.range-item:nth-child(5) img { clip-path: polygon(22% 3%, 29% 2%, 65% 2%, 73% 3%, 73% 15%, 71% 16%, 71% 18%, 74% 20%, 75% 24%, 75% 92%, 74% 94%, 68% 96%, 31% 96%, 23% 95%, 20% 93%, 20% 23%, 21% 20%, 24% 18%, 24% 16%, 22% 15%) }
+.range-item:nth-child(6) { width: 39%; top: 38%; left: 30% }
+.range-item:nth-child(6) img { clip-path: polygon(28% 9%, 34% 8%, 65% 8%, 71% 9%, 71% 21%, 69% 22%, 69% 24%, 71% 26%, 71% 88%, 66% 90%, 35% 90%, 29% 89%, 28% 87%, 28% 26%, 30% 24%, 30% 22%, 28% 21%) }
+.range-item:nth-child(7) { width: 35%; top: 42%; left: 53% }
+.range-item:nth-child(7) img { clip-path: polygon(23% 4%, 31% 2.5%, 61% 2.5%, 69% 4%, 69% 14%, 67% 15%, 67% 18%, 70% 20%, 71% 23%, 71% 76%, 78% 73%, 82% 75%, 91% 81%, 89% 86%, 85% 93%, 81% 95%, 68% 95%, 58% 93%, 54% 91%, 32% 92%, 23% 91%, 21% 89%, 21% 22%, 22% 20%, 25% 18%, 25% 16%, 23% 15%) }
+.range-garnish { width: 88%; left: 0%; bottom: -12% }
+.range-puff { width: 5%; filter: drop-shadow(3px 6px 5px #7f350821) }
+.range-puff:nth-last-child(4) { left: 9%; top: -5% }
+.range-puff:nth-last-child(3) { left: 77%; top: -4%; width: 4% }
+.range-puff:nth-last-child(2) { left: 93%; top: 58% }
+.range-puff:last-child { left: 0; top: 48%; width: 3.5% }
+
+@media (max-width: 800px), (max-aspect-ratio: 1/1) {
+  .range-hero { background: radial-gradient(ellipse 70% 35% at 50% 72%, #ffd093, transparent), #fff1df; padding: 76px 0 70px }
+  .range-inner { width: min(100vw, 65svh, 650px); grid-template-columns: 1fr; gap: 5vw }
+  .range-copy { text-align: center }
+  .range-copy h1 { font-size: 12.5cqw }
+  .range-copy h1 span br { display: none }
+  .range-copy h1 span { font-size: 10.5cqw }
+  .range-copy svg { width: 40%; margin: 0 auto 2cqw }
+  .range-copy p { font-size: 4cqw }
+  .range-copy a { margin-top: 3cqw }
+  .range-art { margin: 1.5cqw 1cqw 0 4cqw }
+  .range-scroll { bottom: 9px; font-size: 12px }
+}
+
+.range-track { position: relative }
+.range-item { perspective: 850px; z-index: 1 }
+.range-depth img { rotate: var(--tilt, 0deg) }
+.range-garnish, .range-puff, .range-scroll { z-index: 2 }
+.range-scroll { cursor: pointer; min-width: 130px }
+.range-scroll .range-label { font-size: 14px; margin-top: 4px }
+.range-scene {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+  overflow: hidden;
+  text-align: center;
+}
+.range-scene h2 {
+  margin-top: max(86px, 12svh);
+  font: 700 min(11vw, 7.2svh)/1 'Fredoka Variable', sans-serif;
+  letter-spacing: -.04em;
+}
+.range-dust, .range-leaf {
+  position: absolute;
+  top: 60%;
+  left: 50%;
+  translate: -50% -50%;
+}
+.range-dust { width: min(107vw, 80svh); max-width: none; transform-origin: center; mask-image: radial-gradient(ellipse 49% 42%, black 35%, transparent) }
+.range-leaf { width: min(11vw, 8svh); filter: drop-shadow(0 8px 7px #24581e33) }
+@media (prefers-reduced-motion: no-preference) {
+  .range-track { height: 550svh }
+  .range-hero { position: sticky; top: 0; height: 100svh }
+  .range-inner { width: min(94vw, 147svh, 1580px) }
+}
+@media (prefers-reduced-motion: no-preference) and ((max-width: 800px) or (max-aspect-ratio: 1/1)) {
+  .range-inner { width: min(100vw, 58svh, 650px); gap: 3svh }
+}
+
+@media (max-height: 600px) and (orientation: landscape) {
+  .range-hero { padding: 74px 0 40px }
+  .range-inner { width: min(94vw, 130svh); grid-template-columns: 36% 64%; gap: 0 }
+  .range-copy { text-align: left }
+  .range-copy h1, .range-copy h1 span { font-size: 6.4cqw }
+  .range-copy h1 span br { display: block }
+  .range-copy svg { margin: 0 0 1cqw }
+  .range-copy p { font-size: 2.1cqw }
+  .range-copy a { font-size: 2.6cqw; margin-top: 1.5cqw }
+  .range-scroll { bottom: 6px; display: flex; align-items: center; justify-content: center; gap: 6px }
+  .range-scroll span { font-size: 14px }
+  .range-scroll .range-label { margin: 0 }
+  .range-scene h2 { margin-top: 81px; font-size: 7svh }
+}
+
+.flavour-heading { position: relative; z-index: 3 }
+.flavour-heading p { margin-top: 5px; font-weight: 550; font-size: clamp(14px,2.2svh,21px) }
+.flavour-heading a {
+  display: inline-block; pointer-events: auto; margin-top: 9px; padding: 10px 22px;
+  background: #401c0c; color: white; border-radius: 3rem; font-size: 14px; font-weight: 650;
+}
+.flavour-heading a:hover { background: #762916 }
+.flavour-shadow {
+  position: absolute; top: calc(60% + min(32vw, 22svh)); left: 50%; translate: -50% -50%;
+  width: min(74vw, 50svh); height: 6svh;
+  background: radial-gradient(ellipse, #54240766, transparent 69%);
+}
+.range-item:nth-child(n+5)::before {
+  content: ''; position: absolute; inset: 89% 12% -1%;
+  background: radial-gradient(ellipse, #45220980, transparent 70%);
+}
+.range-item:nth-child(6)::before { translate: 0 -55% }
+.range-item:nth-child(7)::before { translate: 0 -40% }
+@media (max-height: 680px) and (orientation: landscape) {
+  .flavour-heading { position: absolute; left: 2%; width: 26%; top: 50%; translate: 0 -40% }
+  .flavour-heading h2 { margin-top: 0; font-size: min(4.4vw, 8svh) }
+  .flavour-heading a { padding: 9px 14px }
+  .flavour-shadow { top: calc(50% + 58px + min(21svh, 34svh - 70px)); width: 40svh }
+}
+@media (max-height: 650px) and (orientation: portrait) {
+  .flavour-heading h2 { margin-top: 70px; font-size: 6svh }
+  .flavour-heading p { display: inline-block; margin-right: 8px; font-size: 12px }
+  .flavour-heading a { padding: 7px 10px }
+}
+
+/* Alternate foreground ingredients with smaller, soft-focus makhana. */
+.scatter { position: absolute; inset: 0; pointer-events: none; overflow: hidden }
+.bit {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: min(var(--size), 11svh);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+}
+.bit::before {
+  rotate: var(--angle);
+  content: '';
+  display: block;
+  height: 100%;
+  background: url('../../assets/hero/ingredients.webp') no-repeat 0 0 / 300% 200%;
+  filter: drop-shadow(3px 7px 5px #662a072b);
+}
+.bit-cubes::before { background-position: 0 100% }
+.bit-pepper::before { background-position: 50% 0 }
+.bit-slices::before { background-position: 50% 100% }
+.bit-rings::before { background-position: 100% 0 }
+.bit-wedge::before { background-position: 100% 100% }
+.bit-leaf::before { background: url('../../assets/hero/mint-leaf.webp') center / contain no-repeat }
+.bit-puff::before { background: url('../../assets/cutouts/makhana-1.webp') center / contain no-repeat }
+.bit-foxnut::before { background: url('../../assets/cutouts/makhana-2.webp') center / contain no-repeat }
+.bit:nth-child(1)  { --x: 12%; --y: 24%; --size: 6vw; --angle: -28deg }
+.bit:nth-child(2)  { --x: 76%; --y: 20%; --size: 2.6vw; --angle: 85deg }
+.bit:nth-child(3)  { --x: 88%; --y: 36%; --size: 7vw; --angle: 38deg }
+.bit:nth-child(4)  { --x: 25%; --y: 40%; --size: 3vw; --angle: -30deg }
+.bit:nth-child(5)  { --x: 73%; --y: 56%; --size: 4.5vw; --angle: 52deg }
+.bit:nth-child(6)  { --x: 5%; --y: 58%; --size: 4vw; --angle: 15deg }
+.bit:nth-child(7)  { --x: 18%; --y: 72%; --size: 7.5vw; --angle: -14deg }
+.bit:nth-child(8)  { --x: 94%; --y: 67%; --size: 3.5vw; --angle: 155deg }
+.bit:nth-child(9)  { --x: 81%; --y: 85%; --size: 6vw; --angle: -54deg }
+.bit:nth-child(10) { --x: 32%; --y: 88%; --size: 2.4vw; --angle: -26deg }
+.bit:nth-child(11) { --x: 29%; --y: 18%; --size: 3.6vw; --angle: 143deg }
+.bit:nth-child(12) { --x: 62%; --y: 90%; --size: 2.5vw; --angle: 33deg }
+.bit:nth-child(4n+2) { filter: blur(1px); opacity: .8 }
+.scatter-assorted .bit { width: min(3.6vw, 6svh) }
+.scatter-assorted .bit:nth-child(1) { --x: 6%; --y: 18% }
+.scatter-assorted .bit:nth-child(2) { --x: 28%; --y: 16% }
+.scatter-assorted .bit:nth-child(3) { --x: 15%; --y: 89% }
+.scatter-assorted .bit:nth-child(4) { --x: 30%; --y: 82% }
+.scatter-assorted .bit:nth-child(5) { --x: 95%; --y: 18% }
+.scatter-assorted .bit:nth-child(6) { --x: 65%; --y: 93% }
+.scatter-assorted .bit:nth-child(7) { --x: 89%; --y: 87% }
+.scatter-assorted .bit:nth-child(8) { --x: 4%; --y: 94% }
+
+@media (prefers-reduced-motion: no-preference) {
+  .bit::before { animation: ingredient-float 4.3s ease-in-out infinite alternate }
+  .bit:nth-child(even)::before { animation-delay: -2.6s; animation-duration: 3.5s }
+  .bit:nth-child(3n)::before { animation-delay: -5.4s }
+}
+@keyframes ingredient-float {
+  from { transform: translateY(-9%) rotate(-7deg) }
+  to { transform: translateY(12%) rotate(9deg) }
+}
+@media (max-aspect-ratio: 5/4), (max-width: 800px) {
+  .scatter .bit { width: min(10vw, 7svh) }
+  .scatter .bit:nth-child(even) { width: min(6vw, 4svh) }
+  .range-scene .bit:nth-child(1) { --x: 9%; --y: 27% }
+  .range-scene .bit:nth-child(2) { --x: 91%; --y: 24% }
+  .range-scene .bit:nth-child(3) { --x: 80%; --y: 35% }
+  .range-scene .bit:nth-child(4) { --x: 28%; --y: 35% }
+  .range-scene .bit:nth-child(5) { --x: 9%; --y: 83% }
+  .range-scene .bit:nth-child(6) { --x: 7%; --y: 39% }
+  .range-scene .bit:nth-child(7) { --x: 34%; --y: 86% }
+  .range-scene .bit:nth-child(8) { --x: 94%; --y: 44% }
+  .range-scene .bit:nth-child(9) { --x: 78%; --y: 83% }
+  .range-scene .bit:nth-child(n+10) { display: none }
+  .scatter-assorted .bit:nth-child(1) { --x: 7%; --y: 15% }
+  .scatter-assorted .bit:nth-child(2) { --x: 85%; --y: 13% }
+  .scatter-assorted .bit:nth-child(3) { --x: 12%; --y: 42% }
+  .scatter-assorted .bit:nth-child(4) { --x: 88%; --y: 43% }
+  .scatter-assorted .bit:nth-child(5) { --x: 12%; --y: 87% }
+  .scatter-assorted .bit:nth-child(6) { --x: 69%; --y: 87% }
+  .scatter-assorted .bit:nth-child(n+7) { display: none }
+}
+@media (max-height: 680px) and (orientation: landscape) {
+  .scatter .bit { width: 6svh }
+  .range-scene .bit:nth-child(1) { --x: 36%; --y: 36% }
+  .range-scene .bit:nth-child(3) { --x: 85%; --y: 35% }
+  .range-scene .bit:nth-child(7) { --x: 9%; --y: 85% }
+  .scatter-assorted .bit:nth-child(5) { --x: 93%; --y: 35% }
+  .range-scene .bit:nth-child(2), .range-scene .bit:nth-child(4), .range-scene .bit:nth-child(6),
+  .range-scene .bit:nth-child(11), .scatter-assorted .bit:nth-child(-n+2) { display: none }
+}

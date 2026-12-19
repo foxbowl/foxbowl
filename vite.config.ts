@@ -1,73 +1,117 @@
+import { sharePages } from './scripts/sharePages.ts'
+import { defineConfig, type Plugin } from 'vite'
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
+import { spawn } from 'node:child_process'
+import { existsSync } from 'node:fs'
+import { dirname, join, relative, isAbsolute } from 'node:path'
+import { fileURLToPath, URL } from 'node:url'
 
-  import { defineConfig } from 'vite';
-  import react from '@vitejs/plugin-react-swc';
-  import path from 'path';
+const ROOT = dirname(fileURLToPath(import.meta.url))
 
-  export default defineConfig({
-    plugins: [react()],
-    resolve: {
-      extensions: ['.js', '.jsx', '.ts', '.tsx', '.json'],
-      alias: {
-        'vaul@1.1.2': 'vaul',
-        'sonner@2.0.3': 'sonner',
-        'recharts@2.15.2': 'recharts',
-        'react-resizable-panels@2.1.7': 'react-resizable-panels',
-        'react-hook-form@7.55.0': 'react-hook-form',
-        'react-day-picker@8.10.1': 'react-day-picker',
-        'next-themes@0.4.6': 'next-themes',
-        'lucide-react@0.487.0': 'lucide-react',
-        'input-otp@1.4.2': 'input-otp',
-        'figma:asset/fadc5dc4013956e6b6132731abde4830514f0fc1.png': path.resolve(__dirname, './src/assets/fadc5dc4013956e6b6132731abde4830514f0fc1.png'),
-        'figma:asset/c76c0f34c6cef4e0738b117668eecc87c5054001.png': path.resolve(__dirname, './src/assets/c76c0f34c6cef4e0738b117668eecc87c5054001.png'),
-        'figma:asset/bdd791807c4b389b7d69339c8ca524badda133c2.png': path.resolve(__dirname, './src/assets/bdd791807c4b389b7d69339c8ca524badda133c2.png'),
-        'figma:asset/ab9aedc97fefdb693047f9096ed349d6d75d008d.png': path.resolve(__dirname, './src/assets/ab9aedc97fefdb693047f9096ed349d6d75d008d.png'),
-        'figma:asset/9f65f18c5445f6f0d23481b8e6e4a499481fff76.png': path.resolve(__dirname, './src/assets/9f65f18c5445f6f0d23481b8e6e4a499481fff76.png'),
-        'figma:asset/8f189f1d3fd69b306ee76531e38b71ea429cc272.png': path.resolve(__dirname, './src/assets/8f189f1d3fd69b306ee76531e38b71ea429cc272.png'),
-        'figma:asset/88e70dffd1185c6204f153c06c5c609ce26d9ffa.png': path.resolve(__dirname, './src/assets/88e70dffd1185c6204f153c06c5c609ce26d9ffa.png'),
-        'figma:asset/6acdc89d2137c44691c3c9a1072bc89aba1bfc97.png': path.resolve(__dirname, './src/assets/6acdc89d2137c44691c3c9a1072bc89aba1bfc97.png'),
-        'figma:asset/427bb364a0bdc3d539b25fc2765cd3b17918564a.png': path.resolve(__dirname, './src/assets/427bb364a0bdc3d539b25fc2765cd3b17918564a.png'),
-        'figma:asset/267dbfa9f78e84cd091f8e10c452ab28f66f52cc.png': path.resolve(__dirname, './src/assets/267dbfa9f78e84cd091f8e10c452ab28f66f52cc.png'),
-        'figma:asset/235fe0f4d33a99a1c3b19578f44a09d4ea9a4ba2.png': path.resolve(__dirname, './src/assets/235fe0f4d33a99a1c3b19578f44a09d4ea9a4ba2.png'),
-        'figma:asset/12be3a828e728947aead52c9bea2b11d28d965d1.png': path.resolve(__dirname, './src/assets/12be3a828e728947aead52c9bea2b11d28d965d1.png'),
-        'figma:asset/11c8490849972ab430944aaec78275952ec2ee7b.png': path.resolve(__dirname, './src/assets/11c8490849972ab430944aaec78275952ec2ee7b.png'),
-        'embla-carousel-react@8.6.0': 'embla-carousel-react',
-        'cmdk@1.1.1': 'cmdk',
-        'class-variance-authority@0.7.1': 'class-variance-authority',
-        '@radix-ui/react-tooltip@1.1.8': '@radix-ui/react-tooltip',
-        '@radix-ui/react-toggle@1.1.2': '@radix-ui/react-toggle',
-        '@radix-ui/react-toggle-group@1.1.2': '@radix-ui/react-toggle-group',
-        '@radix-ui/react-tabs@1.1.3': '@radix-ui/react-tabs',
-        '@radix-ui/react-switch@1.1.3': '@radix-ui/react-switch',
-        '@radix-ui/react-slot@1.1.2': '@radix-ui/react-slot',
-        '@radix-ui/react-slider@1.2.3': '@radix-ui/react-slider',
-        '@radix-ui/react-separator@1.1.2': '@radix-ui/react-separator',
-        '@radix-ui/react-select@2.1.6': '@radix-ui/react-select',
-        '@radix-ui/react-scroll-area@1.2.3': '@radix-ui/react-scroll-area',
-        '@radix-ui/react-radio-group@1.2.3': '@radix-ui/react-radio-group',
-        '@radix-ui/react-progress@1.1.2': '@radix-ui/react-progress',
-        '@radix-ui/react-popover@1.1.6': '@radix-ui/react-popover',
-        '@radix-ui/react-navigation-menu@1.2.5': '@radix-ui/react-navigation-menu',
-        '@radix-ui/react-menubar@1.1.6': '@radix-ui/react-menubar',
-        '@radix-ui/react-label@2.1.2': '@radix-ui/react-label',
-        '@radix-ui/react-hover-card@1.1.6': '@radix-ui/react-hover-card',
-        '@radix-ui/react-dropdown-menu@2.1.6': '@radix-ui/react-dropdown-menu',
-        '@radix-ui/react-dialog@1.1.6': '@radix-ui/react-dialog',
-        '@radix-ui/react-context-menu@2.2.6': '@radix-ui/react-context-menu',
-        '@radix-ui/react-collapsible@1.1.3': '@radix-ui/react-collapsible',
-        '@radix-ui/react-checkbox@1.1.4': '@radix-ui/react-checkbox',
-        '@radix-ui/react-avatar@1.1.3': '@radix-ui/react-avatar',
-        '@radix-ui/react-aspect-ratio@1.1.2': '@radix-ui/react-aspect-ratio',
-        '@radix-ui/react-alert-dialog@1.1.6': '@radix-ui/react-alert-dialog',
-        '@radix-ui/react-accordion@1.2.3': '@radix-ui/react-accordion',
-        '@': path.resolve(__dirname, './src'),
+/**
+ * Dev only: when a file under ./assets is added or replaced (e.g. a new pond.png), re-run the image
+ * pipeline so src/assets is regenerated and Vite hot-reloads it. If the file is a cutout source,
+ * rembg runs first (needs the project .venv; see scripts/remove-bg.py).
+ */
+function assetPipeline(): Plugin {
+  const assetsDir = join(ROOT, 'assets')
+  const CUTOUT = /^story[\\/](leaves|black-seed|makhana-\d)\.png$/
+  const python = () => {
+    const venv = process.platform === 'win32' ? join(ROOT, '.venv', 'Scripts', 'python.exe') : join(ROOT, '.venv', 'bin', 'python')
+    return process.env.FOXBOWL_PYTHON || (existsSync(venv) ? venv : 'python')
+  }
+  const run = (cmd: string, args: string[]) =>
+    new Promise<number>(resolve => {
+      const p = spawn(cmd, args, { cwd: ROOT, stdio: 'inherit' })
+      p.on('error', err => {
+        console.error(`[images] could not start ${cmd}: ${err.message}`)
+        resolve(1)
+      })
+      p.on('exit', code => resolve(code ?? 1))
+    })
+
+  return {
+    name: 'foxbowl-asset-pipeline',
+    apply: 'serve',
+    configureServer(server) {
+      server.watcher.add(assetsDir)
+      const pending = new Set<string>()
+      let timer: ReturnType<typeof setTimeout> | undefined
+      let queue = Promise.resolve()
+
+      const flush = () => {
+        const files = [...pending]
+        pending.clear()
+        queue = queue.then(async () => {
+          const cutouts = files.map(f => CUTOUT.exec(f)?.[1]).filter((n): n is string => Boolean(n))
+          console.log(`[images] changed: ${files.join(', ')}`)
+          if (cutouts.length && (await run(python(), ['scripts/remove-bg.py', ...cutouts])) !== 0)
+            console.warn('[images] rembg failed; cutouts keep their old version. Set up .venv (see scripts/remove-bg.py).')
+          if (files.some(f => !/\.mp4$/i.test(f))) await run(process.execPath, ['scripts/process-images.mjs'])
+          if (files.some(f => /\.mp4$/i.test(f))) await run(process.execPath, ['scripts/extract-frames.mjs'])
+        })
+      }
+      const onFile = (file: string) => {
+        const rel = relative(assetsDir, file)
+        if (rel.startsWith('..') || isAbsolute(rel) || !/\.(png|jpe?g|webp|svg|ico|mp4)$/i.test(rel)) return
+        pending.add(rel)
+        clearTimeout(timer)
+        timer = setTimeout(flush, 500) // let the file finish copying
+      }
+      server.watcher.on('add', onFile)
+      server.watcher.on('change', onFile)
+    },
+  }
+}
+
+/**
+ * Build only: each page is a lazy chunk, which would normally start downloading only after the main
+ * bundle has run. This adds a tiny inline script to index.html that preloads the chunk (and its
+ * shared imports) for the URL being opened, in parallel with the main bundle.
+ */
+function routePreload(): Plugin {
+  // [path regex, page module, optional above-the-fold image to preload (asset name prefix)]
+  const PAGES: [string, string, string?][] = [
+    ['^/$', 'src/pages/HomePage.tsx'],
+    ['^/shop/?$', 'src/pages/ShopPage.tsx', 'packet-front-sm-'],
+    ['^/product/', 'src/pages/ProductPage.tsx'],
+    ['^/recipes(/cheese-mania-makhana)?/?$', 'src/pages/RecipePage.tsx'],
+  ]
+  return {
+    name: 'foxbowl-route-preload',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, ctx) {
+        const bundle = ctx.bundle
+        if (!bundle) return html
+        const chunks = Object.values(bundle).filter(c => c.type === 'chunk')
+        const entry = chunks.find(c => c.isEntry)
+        const files = (page: string) => {
+          const chunk = chunks.find(c => c.facadeModuleId?.replaceAll('\\', '/').endsWith(page))
+          if (!chunk) return []
+          return [chunk.fileName, ...chunk.imports.filter(f => f !== entry?.fileName)].map(f => `/${f}`)
+        }
+        const image = (prefix?: string) => {
+          const a = prefix && Object.values(bundle).find(f => f.type === 'asset' && f.fileName.startsWith(`assets/${prefix}`))
+          return a ? `/${a.fileName}` : ''
+        }
+        const routes = PAGES.map(([re, page, img]) => [re, files(page), image(img)])
+        const script = `<script>(function(){var r=${JSON.stringify(routes)},p=location.pathname,d=document;function L(rel,h,as){var l=d.createElement('link');l.rel=rel;l.href=h;if(as){l.as=as;l.fetchPriority='high'}d.head.appendChild(l)}for(var i=0;i<r.length;i++)if(new RegExp(r[i][0]).test(p)){r[i][1].forEach(function(h){L('modulepreload',h)});if(r[i][2])L('preload',r[i][2],'image');break}})()</script>`
+        return html.replace('</head>', `    ${script}\n  </head>`)
       },
     },
-    build: {
-      target: 'esnext',
-      outDir: 'build',
-    },
-    server: {
-      port: 3000,
-      open: true,
-    },
-  });
+  }
+}
+
+export default defineConfig({
+  plugins: [react(), tailwindcss(), assetPipeline(), routePreload(), sharePages(ROOT)],
+  server: {
+    // the Python venv and the image cache are not app source
+    watch: { ignored: ['**/.venv/**', '**/.cache/**'] },
+  },
+  resolve: {
+    alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
+  },
+})

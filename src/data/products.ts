@@ -1,231 +1,225 @@
-// @ts-ignore - Vite handles image imports at runtime
-// Common images for both products
-import commonImage1 from "../assets/product/comanimage_for_all_producat/221029255_5265ea37-09d2-48b2-8499-dc7831de0978ss.png";
-// @ts-ignore
-import commonImage2 from "../assets/product/comanimage_for_all_producat/6.jpg";
+import peri from '@/assets/hero/peri.webp'
+import mint from '@/assets/hero/mint.webp'
+import onion from '@/assets/hero/onion.webp'
+import cheddarJar from '@/assets/hero/cheddar-jar.webp'
+import periJar from '@/assets/hero/peri-jar.webp'
+import mintJar from '@/assets/hero/mint-jar.webp'
+import logo from '@/assets/brand/logo.webp'
+import packetFront from '@/assets/packets/packet-front.webp'
+import packetBack from '@/assets/packets/packet-back.webp'
+import packet100g from '@/assets/packets/packet-100g.webp'
+import lifestyleCheeseSq from '@/assets/story/square/lifestyle-cheese.webp'
+import lifestyleClassicSq from '@/assets/story/square/lifestyle-classic.webp'
 
-// 200g product images
-// @ts-ignore
-import product200gMain from "../assets/product/200g/200gmain.png";
-// @ts-ignore
-import product200g2 from "../assets/product/200g/2.png";
-// @ts-ignore
-import product200g3 from "../assets/product/200g/3.png";
-// @ts-ignore
-import product200g4 from "../assets/product/200g/4.png";
-// @ts-ignore
-import product200g5 from "../assets/product/200g/5.png";
+export const CATEGORIES = [
+  { id: 'makhana', label: 'Makhana' },
+  { id: 'seasoning', label: 'Seasoning Powders' },
+  { id: 'makhana-powder', label: 'Makhana Powder' },
+] as const
+export type Category = typeof CATEGORIES[number]['id']
+export type Flavour = 'cheese' | 'peri-peri' | 'cream-onion' | 'pudina'
 
-// 100g product images
-// @ts-ignore
-import product100g1 from "../assets/product/100g/1.png";
-// @ts-ignore
-import product100g2 from "../assets/product/100g/2.jpeg";
-// @ts-ignore
-import product100g3 from "../assets/product/100g/3.jpeg";
-// @ts-ignore
-import product100g4 from "../assets/product/100g/4.jpeg";
-// @ts-ignore
-import product100g5 from "../assets/product/100g/5.jpeg";
-// @ts-ignore
-import product100g6 from "../assets/product/100g/6.jpeg";
-// @ts-ignore
-import product100g7 from "../assets/product/100g/7.jpeg";
+export interface NutritionRow {
+  label: string
+  /** per 100g */
+  value: string
+}
 
-// @ts-ignore
-import productCombo2Main from "../assets/product/combo/combo0f2.png";
-// @ts-ignore
-import productCombo3Main from "../assets/product/combo/comboof3.png";
+/** 0–5 per axis, shown as the taste meter. TODO(client): confirm. */
+export interface Taste {
+  heat: number
+  tang: number
+  savoury: number
+  freshness: number
+}
 
 export interface Product {
-  id: string;
-  name: string;
-  // subtitle: string;
-  description: string;
-  fullDescription?: string;
-  image: string;
-  gallery?: string[];
-  bgColor: string;
-  amazonUrl: string;
-  flipkartUrl: string;
-  meeshoUrl?: string;
-  highlight?: string;
-  badge?: string;
-  benefits?: string[];
-  nutrition?: { label: string; value: string }[];
-  ingredients?: string;
-  weight?: string;
-  storage?: string;
-  tagline?: string;
-  origin?: string;
+  /** URL slug: /product/:slug (kept identical to the old site's ids) */
+  slug: string
+  /** Size variants must share both category and flavour. */
+  family: Flavour | null
+  category: Category
+  name: string
+  /** short line shown on cards */
+  highlight: string
+  description: string
+  fullDescription: string
+  weight: string
+  grams: number
+  /** INR. null until the client confirms pricing. */
+  price: number | null
+  mrp: number | null
+  badge?: string
+  images: {
+    front: string
+    /** shown on hover in the shop and in the front/back toggle */
+    back?: string
+    gallery: string[]
+    /** true when this flavour has no packet photo of its own yet */
+    placeholder?: boolean
+  }
+  ingredients?: string
+  storage: string
+  nutrition?: NutritionRow[]
+  links: {
+    amazon: string | null
+    flipkart: string | null
+    meesho: string | null
+  }
 }
+
+/* Existing Cheese Mania pouch details only. */
+const NUTRITION: NutritionRow[] = [
+  { label: 'Energy', value: '396 kcal' },
+  { label: 'Protein', value: '14.2 g' },
+  { label: 'Fibre', value: '8.8 g' },
+  { label: 'Calcium', value: '58.2 mg' },
+  { label: 'Iron', value: '1.4 mg' },
+  { label: 'Magnesium', value: '210 mg' },
+]
+
+const CHEESE_DETAILS = {
+  ingredients: '100% organic makhana (fox nuts), Himalayan pink salt', // TODO(client): add Cheese Mania Masala sachet ingredients
+  storage: 'Store in a cool, dry place away from direct sunlight. Once opened, best consumed within 30 days.',
+  nutrition: NUTRITION,
+}
+
+const FULL_DESC =
+  'Delicious roasted makhana that is perfectly crunchy and full of flavour, a healthy snack for any time of day. 100% organic and handpicked premium quality. Each batch is carefully selected, roasted and packed with care so you receive only the finest makhana.'
+
+/** Display order is the order used in the story (Scene 6) and in shop filters. */
+export const FLAVOUR_LABELS: Record<Flavour, string> = {
+  cheese: 'Cheese',
+  'peri-peri': 'Peri Peri',
+  'cream-onion': 'Cream & Onion',
+  pudina: 'Pudina (Mint)',
+}
+export const FLAVOURS = Object.keys(FLAVOUR_LABELS) as Flavour[]
+
+export const getProduct = (slug: string) => products.find(p => p.slug === slug)
+
+/** Packet colour accents (also used for the story's flavour chips). */
+export const FLAVOUR_ACCENT: Record<Flavour, string> = { cheese: '#f5b335', 'peri-peri': '#d23a22', 'cream-onion': '#983f93', pudina: '#3fae7a' }
+
+/** TODO(client): confirm the taste profile of each flavour. */
+export const FLAVOUR_TASTE: Record<Flavour, Taste> = {
+  cheese: { heat: 1, tang: 1, savoury: 5, freshness: 1 },
+  'peri-peri': { heat: 5, tang: 4, savoury: 3, freshness: 1 },
+  'cream-onion': { heat: 1, tang: 2, savoury: 4, freshness: 3 },
+  pudina: { heat: 2, tang: 3, savoury: 2, freshness: 5 },
+}
+export const TASTE_LABELS: Record<keyof Taste, string> = { heat: 'Heat', tang: 'Tang', savoury: 'Savoury', freshness: 'Freshness' }
+
+
+type Listing = Pick<Product, 'slug' | 'name' | 'category' | 'family' | 'grams' | 'highlight' | 'description' | 'fullDescription'>
+
+function listing(data: Listing, photo?: string): Product {
+  const front = photo ?? logo
+  return {
+    ...data,
+    weight: `${data.grams} g`,
+    price: null,
+    mrp: null,
+    storage: 'Store in a cool, dry place and close tightly after use.',
+    images: { front, gallery: [front], placeholder: !photo },
+    links: { amazon: null, meesho: null, flipkart: null },
+  }
+}
+
+const pouches = ([
+  ['peri-peri', peri, 'Spicy and tangy'],
+  ['pudina', mint, 'Cool mint'],
+  ['cream-onion', onion, 'Creamy and savoury'],
+] as const).flatMap(([family, photo, highlight]) =>
+  [100, 200].map(grams => listing({
+    slug: `${family}-makhana${grams === 100 ? '' : '-200g'}`,
+    family, category: 'makhana', grams, highlight,
+    name: `${FLAVOUR_LABELS[family]} Makhana, ${grams}g`,
+    description: `Roasted makhana with a sachet of ${FLAVOUR_LABELS[family]} seasoning.`,
+    fullDescription: 'Open the pouch, sprinkle in as much of the seasoning as you like and shake to coat the makhana.',
+  }, grams === 100 ? photo : undefined)),
+)
+
+const jars = ([
+  ['cheese', 'Cheddar Cheese', cheddarJar, 'A rich cheddar finish for makhana, popcorn and fries.'],
+  ['peri-peri', 'Peri Peri', periJar, 'Add a spicy, tangy kick to makhana, fries or grilled vegetables.'],
+  ['pudina', 'Pudina', mintJar, 'A cool mint seasoning for makhana, chaat and raita.'],
+] as const).map(([family, label, photo, description]) => listing({
+  slug: `${family}-seasoning-100g`, family, category: 'seasoning', grams: 100,
+  name: `${label} Powder, 100g`, highlight: 'Seasoning jar', description,
+  fullDescription: 'This jar contains seasoning only. Sprinkle a little over your snack, toss and adjust to taste.',
+}, photo))
 
 export const products: Product[] = [
   {
-    id: "roasted-makhana-200g",
-    name: "Classic Makhana & Cheese Maniya Masala Makhana",
-    description: "The purest form of snacking. Our Classic Makhana is slow-roasted to perfection and seasoned with just a pinch of Himalayan Pink Salt to bring out the natural nutty flavor.",
-    fullDescription: "Delicious roasted makhana that's perfectly crunchy and full of flavor. A healthy snack option for any time of day. 100% Organic and handpicked premium quality. Made with care and tradition. Each batch is carefully selected, roasted to perfection, and packed with care to ensure you receive only the finest quality makhana.",
-    image: product200gMain,
-    gallery: [
-      product200gMain,
-      product200g2,
-      product200g3,
-      product200g4,
-      product200g5,
-      commonImage2,
-    ],
-    bgColor: "bg-[#e3cba8]/20",
-    amazonUrl: "https://amzn.in/d/08kLacBV",
-    flipkartUrl: "https://flipkart.com",
-    meeshoUrl: "https://www.meesho.com/foxbowl-cheese-masala-makhana-lotus-pops-healthy-snacks-naturally-fat-free-quality-trust-jumbo-size-200gm/p/dzwnca?ms=2&source=Meri+Shop",
-    highlight: "Premium Roasted Snacking",
-    weight: "200g",
-    ingredients: "100% Organic Makhana (Fox Nuts), Himalayan Pink Salt",
-    storage: "Store in a cool, dry place. Keep away from direct sunlight. Once opened, consume within 30 days for best quality.",
-    tagline: "हर दाने में माँ का प्यार",
-    origin: "India",
-    benefits: [
-      "HYGIENIC - INCREASE HEALTH & STAMINA",
-      "CHOLESTEROL FREE",
-      "INCREASE IMMUNITY",
-      "GLUTEN FREE",
-      "RICH IN PROTEIN & FIBER",
-      "LOW CALORIE SNACK"
-    ],
-    nutrition: [
-      { label: "Protein", value: "14.2g per 100g" },
-      { label: "Fiber", value: "8.8g per 100g" },
-      { label: "Energy", value: "396 kcal per 100g" },
-      { label: "Calcium", value: "58.2mg per 100g" },
-      { label: "Iron", value: "1.4mg per 100g" },
-      { label: "Magnesium", value: "210mg per 100g" }
-    ]
+    slug: 'roasted-makhana-200g',
+    family: 'cheese',
+    category: 'makhana',
+    name: 'Cheese Mania Makhana, 200g',
+    highlight: 'Premium roasted snacking',
+    description:
+      'Slow-roasted makhana seasoned with a pinch of Himalayan pink salt, plus a Cheese Mania Masala sachet to toss in when you want more.',
+    fullDescription: FULL_DESC,
+    weight: '200 g',
+    grams: 200,
+    price: null,
+    mrp: null,
+    badge: 'Bestseller',
+    images: { front: packetFront, back: packetBack, gallery: [packetFront, packetBack, lifestyleCheeseSq, lifestyleClassicSq] },
+    ...CHEESE_DETAILS,
+    links: {
+      amazon: 'https://amzn.in/d/08kLacBV',
+      flipkart: null,
+      meesho:
+        'https://www.meesho.com/foxbowl-cheese-masala-makhana-lotus-pops-healthy-snacks-naturally-fat-free-quality-trust-jumbo-size-200gm/p/dzwnca?ms=2&source=Meri+Shop',
+    },
   },
   {
-    id: "roasted-makhana-100g",
-    name: "Classic Makhana & Cheese Maniya Masala Makhana",
-    description: "The purest form of snacking. Our Classic Makhana is slow-roasted to perfection and seasoned with just a pinch of Himalayan Pink Salt to bring out the natural nutty flavor.",
-    fullDescription: "Delicious roasted makhana that's perfectly crunchy and full of flavor. A healthy snack option for any time of day. 100% Organic and handpicked premium quality. Made with care and tradition. Each batch is carefully selected, roasted to perfection, and packed with care to ensure you receive only the finest quality makhana.",
-    image: product100g1,
-    gallery: [
-      product100g1,
-      product100g2,
-      product100g3,
-      product100g4,
-      product100g5,
-      product100g6,
-      product100g7,
-    ],
-    bgColor: "bg-[#e3cba8]/20",
-    amazonUrl: "https://www.amazon.in/dp/B0GPX65PTT?ref=cm_sw_r_cso_cp_apan_dp_0MGJKT6X828B44Q543A8&ref_=cm_sw_r_cso_cp_apan_dp_0MGJKT6X828B44Q543A8&social_share=cm_sw_r_cso_cp_apan_dp_0MGJKT6X828B44Q543A8",
-    flipkartUrl: "https://flipkart.com",
-    meeshoUrl: "https://www.meesho.com/foxbowl-high-protein-rosted-makhana-100g-healthy-snack-roasted-crunchy-with-cheese-masala-pouch/p/cwvzdi?ms=2&source=Meri+Shop",
-    highlight: "Healthy Organic Bites",
-    weight: "100g",
-    ingredients: "100% Organic Makhana (Fox Nuts), Himalayan Pink Salt",
-    storage: "Store in a cool, dry place. Keep away from direct sunlight. Once opened, consume within 30 days for best quality.",
-    tagline: "हर दाने में माँ का प्यार",
-    origin: "India",
-    benefits: [
-      "HYGIENIC - INCREASE HEALTH & STAMINA",
-      "CHOLESTEROL FREE",
-      "INCREASE IMMUNITY",
-      "GLUTEN FREE",
-      "RICH IN PROTEIN & FIBER",
-      "LOW CALORIE SNACK"
-    ],
-    nutrition: [
-      { label: "Protein", value: "14.2g per 100g" },
-      { label: "Fiber", value: "8.8g per 100g" },
-      { label: "Energy", value: "396 kcal per 100g" },
-      { label: "Calcium", value: "58.2mg per 100g" },
-      { label: "Iron", value: "1.4mg per 100g" },
-      { label: "Magnesium", value: "210mg per 100g" }
-    ]
+    slug: 'roasted-makhana-100g',
+    family: 'cheese',
+    category: 'makhana',
+    name: 'Cheese Mania Makhana, 100g',
+    highlight: 'Healthy organic bites',
+    description:
+      'Our everyday pouch: slow-roasted makhana with Himalayan pink salt and a Cheese Mania Masala sachet. Just right for one or two.',
+    fullDescription: FULL_DESC,
+    weight: '100 g',
+    grams: 100,
+    price: null,
+    mrp: null,
+    images: { front: packet100g, gallery: [packet100g, lifestyleClassicSq, lifestyleCheeseSq] },
+    ...CHEESE_DETAILS,
+    links: {
+      amazon: 'https://www.amazon.in/dp/B0GPX65PTT',
+      flipkart: null,
+      meesho:
+        'https://www.meesho.com/foxbowl-high-protein-rosted-makhana-100g-healthy-snack-roasted-crunchy-with-cheese-masala-pouch/p/cwvzdi?ms=2&source=Meri+Shop',
+    },
   },
-  {
-    id: "roasted-makhana-combo-2",
-    name: "Classic Makhana Combo (Pack of 2)",
-    description: "The purest form of snacking. Special Pack of 2 for double the crunch and health.",
-    fullDescription: "Delicious roasted makhana that's perfectly crunchy and full of flavor. A healthy snack option for any time of day. 100% Organic and handpicked premium quality. Made with care and tradition.",
-    image: productCombo2Main,
-    gallery: [
-      productCombo2Main,
-      product100g1,
-      product100g2,
-      product100g3,
-      product100g4,
-      product100g5,
-    ],
-    bgColor: "bg-[#e3cba8]/20",
-    amazonUrl: "https://amzn.in/d/0dXK7x4I",
-    flipkartUrl: "https://flipkart.com",
-    meeshoUrl: "https://www.meesho.com/foxbowl-cheese-makhana-100g-pack-2-crunchy-roasted-phool-makhana-healthy-weight-loss-snack-gluten-free-high-protein-fox-nuts/p/d5iy18?ms=2&source=Meri+Shop",
-    highlight: "Double Delight Pack",
-    badge: "Combo",
-    weight: "2 x 100g",
-    ingredients: "100% Organic Makhana (Fox Nuts), Himalayan Pink Salt",
-    storage: "Store in a cool, dry place. Keep away from direct sunlight. Once opened, consume within 30 days for best quality.",
-    tagline: "हर दाने में माँ का प्यार",
-    origin: "India",
-    benefits: [
-      "HYGIENIC - INCREASE HEALTH & STAMINA",
-      "CHOLESTEROL FREE",
-      "INCREASE IMMUNITY",
-      "GLUTEN FREE",
-      "RICH IN PROTEIN & FIBER",
-      "LOW CALORIE SNACK"
-    ],
-    nutrition: [
-      { label: "Protein", value: "14.2g per 100g" },
-      { label: "Fiber", value: "8.8g per 100g" },
-      { label: "Energy", value: "396 kcal per 100g" },
-      { label: "Calcium", value: "58.2mg per 100g" },
-      { label: "Iron", value: "1.4mg per 100g" },
-      { label: "Magnesium", value: "210mg per 100g" }
-    ]
-  },
-  {
-    id: "roasted-makhana-combo-3",
-    name: "Classic Makhana Super Saver (Pack of 3)",
-    description: "The purest form of snacking. Super Saver Pack of 3 for the whole family.",
-    fullDescription: "Delicious roasted makhana that's perfectly crunchy and full of flavor. A healthy snack option for any time of day. 100% Organic and handpicked premium quality. Made with care and tradition.",
-    image: productCombo3Main,
-    gallery: [
-      productCombo3Main,
-      product100g1,
-      product100g2,
-      product100g3,
-      product100g4,
-      product100g5,
-    ],
-    bgColor: "bg-[#e3cba8]/20",
-    amazonUrl: "https://amzn.in/d/05FFS38i",
-    flipkartUrl: "https://flipkart.com",
-    meeshoUrl: "https://www.meesho.com/cheese-makhana-pack-of-3-100g-each-with-masala-sachet-roasted-fox-nuts-healthy-snack-fresh-cheesy-flavour-weight-management-fasting-diet-daily-nutrition/p/d6ot1c?ms=2&source=Meri+Shop",
-    highlight: "Super Saver Pack",
-    badge: "Best Value",
-    weight: "3 x 100g",
-    ingredients: "100% Organic Makhana (Fox Nuts), Himalayan Pink Salt",
-    storage: "Store in a cool, dry place. Keep away from direct sunlight. Once opened, consume within 30 days for best quality.",
-    tagline: "हर दाने में माँ का प्यार",
-    origin: "India",
-    benefits: [
-      "HYGIENIC - INCREASE HEALTH & STAMINA",
-      "CHOLESTEROL FREE",
-      "INCREASE IMMUNITY",
-      "GLUTEN FREE",
-      "RICH IN PROTEIN & FIBER",
-      "LOW CALORIE SNACK"
-    ],
-    nutrition: [
-      { label: "Protein", value: "14.2g per 100g" },
-      { label: "Fiber", value: "8.8g per 100g" },
-      { label: "Energy", value: "396 kcal per 100g" },
-      { label: "Calcium", value: "58.2mg per 100g" },
-      { label: "Iron", value: "1.4mg per 100g" },
-      { label: "Magnesium", value: "210mg per 100g" }
-    ]
-  }
-];
+  ...pouches.filter(p => p.grams === 100),
+  ...jars,
+  ...pouches.filter(p => p.grams === 200),
+  listing({
+    slug: 'jumbo-phool-makhana-500g', name: 'Jumbo Phool Makhana, 500g',
+    category: 'makhana', family: null, grams: 500, highlight: 'Plain fox nuts',
+    description: 'Whole, unseasoned makhana for roasting or cooking.',
+    fullDescription: 'Roast in a pan and season to taste, or add to curries and kheer.',
+  }),
+  ...[100, 200].map(grams => listing({
+    slug: `makhana-powder-${grams}g`, name: `Makhana Powder, ${grams}g`,
+    category: 'makhana-powder', family: null, grams, highlight: 'Fox nut flour',
+    description: 'Finely ground makhana for cooking and baking.',
+    fullDescription: 'Stir this fox nut flour into porridge or use it to thicken soups and gravies.',
+  })),
+]
+
+export const categoryLabel = (p: Product) => CATEGORIES.find(c => c.id === p.category)!.label
+export const productAccent = (p: Product) => p.family ? FLAVOUR_ACCENT[p.family] : '#da933f'
+export const familyOf = (p: Product) =>
+  products.filter(x => x.category === p.category && x.family === p.family).sort((a, b) => a.grams - b.grams)
+export const sizeLabel = (p: Product) => p.weight
+
+export const formatPrice = (p: number | null) =>
+  p === null ? 'Price coming soon' : new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(p)
+
+export const formatWeight = sizeLabel

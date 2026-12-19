@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 264" fill="none">
+  <style>
+    .bowl { transform-origin:150px 240px }
+    .puff,.star,.eye { transform-box:fill-box;transform-origin:center }
+    @media (prefers-reduced-motion:no-preference) {
+      .bowl { animation:toss 1.26s ease-in-out infinite }
+      .puff { animation:pop 1.26s infinite }
+      .left { animation-delay:-.08s }
+      .right { animation-delay:.09s }
+      .star { animation:shine 1.26s ease-in-out infinite alternate }
+      .blink { animation-delay:-.64s }
+      .eye { animation:wink 1.26s ease-in-out infinite }
+      @keyframes toss {
+        0%,100% {transform:scale(1.04,.94)}
+        16% {transform:translateY(-7px) scale(.97,1.04) rotate(-2deg)}
+        36% {transform:rotate(2deg)}
+        67% {transform:rotate(0)}
+        86% {transform:scale(1.06,.90)}
+        94% {transform:scale(.99,1.02)}
+      }
+      @keyframes pop {
+        0%,5% {transform:translate(var(--dx),var(--dy)) rotate(-85deg) scale(.76);animation-timing-function:cubic-bezier(.24,.58,.48,1)}
+        45% {transform:translate(0,0) rotate(10deg);animation-timing-function:cubic-bezier(.52,0,.76,.42)}
+        84%,100% {transform:translate(var(--dx),var(--dy)) rotate(134deg) scale(.76)}
+      }
+      @keyframes wink {
+        0%,33%,53%,100% {transform:scaleY(1)}
+        39%,46% {transform:scaleY(.18)}
+      }
+      @keyframes shine {
+        0%,20% {transform:rotate(-26deg) scale(.36);opacity:.35}
+        70%,100% {transform:rotate(16deg) scale(1);opacity:1}
+      }
+    }
+  </style>
+  <defs>
+    <linearGradient id="glaze" x2=".25" y2="1">
+      <stop stop-color="#ffb32e"/><stop offset=".58" stop-color="#ff7c14"/><stop offset="1" stop-color="#ee480a"/>
+    </linearGradient>
+    <radialGradient id="cream" cx=".38" cy=".32" r=".73">
+      <stop stop-color="white"/><stop offset=".64" stop-color="#fff7dc"/><stop offset="1" stop-color="#efc388"/>
+    </radialGradient>
+    <g id="nut" stroke-linejoin="round">
+      <path d="M-15-9Q-13-19-4-17Q6-22 12-13Q23-8 17 3Q19 14 7 16Q-2 23-10 15Q-20 13-17 4Q-23-3-15-9Z" fill="url(#cream)" stroke="#9e5125" stroke-width="2.5"/>
+      <path d="M-10-7Q-5-8-5-12M7 10Q6 6 12 5" stroke="#efcf98" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-3 2Q-6-3-1-4L3-1L2 3Z" fill="#a85b35"/>
+      <circle cx="9" cy="-9" r="1.6" fill="#c38751"/><circle cx="-10" cy="8" r="1.4" fill="#b66d3c"/>
+    </g>
+    <path id="shine" d="M0-14Q2-2 12 0Q2 2 0 14Q-2 2-12 0Q-2-2 0-14Z" fill="#ff9e12"/>
+    <path id="ear" d="M66 154Q55 123 59 100Q60 92 67 96Q85 102 108 129Z" fill="url(#glaze)" stroke="#612609" stroke-width="4.5"/>
+    <path id="inner" d="M72 132L69 110Q78 114 90 128Z" fill="#98370b"/>
+  </defs>
+  <ellipse cx="150" cy="241" rx="82" ry="9" fill="#df7424" opacity=".17"/>
+  <g class="star"><use href="#shine" x="47" y="71"/></g>
+  <g class="star blink"><use href="#shine" x="203" y="37"/></g>
+  <g class="star"><use href="#shine" x="263" y="119"/></g>
+  <g stroke="#f27316" stroke-width="6" stroke-linecap="round">
+    <path d="M37 164l-16-5m22 22-12 4m227-7 17-6m-21 21 11 5"/>
+  </g>
+  <g class="bowl">
+    <use href="#ear"/><use href="#inner"/>
+    <g transform="translate(300 0) scale(-1 1)"><use href="#ear"/><use href="#inner"/></g>
+    <ellipse cx="150" cy="142" rx="94" ry="22" fill="#81310d" stroke="#612609" stroke-width="4"/>
+    <g class="puff left" style="--dx:36px;--dy:70px"><use href="#nut" x="92" y="72"/></g>
+    <g class="puff" style="--dx:2px;--dy:109px"><use href="#nut" x="148" y="34"/></g>
+    <g class="puff right" style="--dx:-34px;--dy:66px"><use href="#nut" x="206" y="76"/></g>
+    <use href="#nut" x="129" y="115"/><use href="#nut" x="175" y="115"/>
+    <use href="#nut" x="92" y="134"/><use href="#nut" x="207" y="134"/>
+    <use href="#nut" x="119" y="144"/><use href="#nut" x="150" y="129"/><use href="#nut" x="181" y="144"/>
+    <rect x="113" y="223" width="74" height="17" rx="8" fill="#e76a10" stroke="#612609" stroke-width="4"/>
+    <path d="M55 145Q150 158 245 145C241 195 207 233 150 233S59 194 55 145Z" fill="url(#glaze)" stroke="#612609" stroke-width="4.5"/>
+    <path d="M66 167C107 160 118 195 150 199C182 195 193 160 234 167C224 200 193 228 150 228S76 200 66 167Z" fill="#fff3d3"/>
+    <path d="M56 143Q150 155 244 143" stroke="#612609" stroke-width="15" stroke-linecap="round"/>
+    <path d="M56 143Q150 155 244 143" stroke="#ff9521" stroke-width="7" stroke-linecap="round"/>
+    <path d="M69 143L98 146" stroke="#ffe497" stroke-width="3" stroke-linecap="round"/>
+    <g fill="#50210e">
+      <ellipse cx="111" cy="182" rx="6" ry="8"/><circle cx="109" cy="179" r="1.9" fill="white"/>
+      <g class="eye"><ellipse cx="189" cy="182" rx="6" ry="8"/><circle cx="187" cy="179" r="1.9" fill="white"/></g>
+      <path d="M141 193Q140 188 150 188T159 193Q150 207 141 193Z"/>
+      <path d="M150 196v4m-12 1q6 9 12-1q7 10 13 1" fill="none" stroke="#50210e" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+    <g fill="#ff9871"><ellipse cx="98" cy="192" rx="8" ry="4"/><ellipse cx="202" cy="192" rx="8" ry="4"/></g>
+  </g>
+</svg>

@@ -1,0 +1,117 @@
+{
+  "pond-intro": {
+    "version": "a981c7c6",
+    "frames": 120,
+    "source": {
+      "w": 640,
+      "h": 360
+    },
+    "sets": {
+      "desktop": {
+        "w": 640,
+        "h": 360,
+        "bytes": 1175300
+      }
+    }
+  },
+  "lotus-bloom": {
+    "version": "aea27363",
+    "frames": 96,
+    "source": {
+      "w": 1280,
+      "h": 720
+    },
+    "sets": {
+      "desktop": {
+        "w": 1280,
+        "h": 720,
+        "bytes": 1741826
+      },
+      "mobile": {
+        "w": 800,
+        "h": 450,
+        "bytes": 1015968
+      }
+    }
+  },
+  "lotus-bloom-falling": {
+    "version": "70c75df0",
+    "frames": 96,
+    "source": {
+      "w": 1280,
+      "h": 720
+    },
+    "sets": {
+      "desktop": {
+        "w": 1280,
+        "h": 720,
+        "bytes": 1918990
+      },
+      "mobile": {
+        "w": 800,
+        "h": 450,
+        "bytes": 1121054
+      }
+    }
+  },
+  "harvest": {
+    "version": "c16edaa4",
+    "frames": 120,
+    "source": {
+      "w": 640,
+      "h": 360
+    },
+    "sets": {
+      "desktop": {
+        "w": 640,
+        "h": 360,
+        "bytes": 1169600
+      }
+    }
+  },
+  "drying-timelapse": {
+    "version": "eff0c235",
+    "frames": 120,
+    "source": {
+      "w": 640,
+      "h": 360
+    },
+    "sets": {
+      "desktop": {
+        "w": 640,
+        "h": 360,
+        "bytes": 3083770
+      }
+    }
+  },
+  "kadai-pop": {
+    "version": "485e109f",
+    "frames": 120,
+    "source": {
+      "w": 640,
+      "h": 360
+    },
+    "sets": {
+      "desktop": {
+        "w": 640,
+        "h": 360,
+        "bytes": 1205548
+      }
+    }
+  },
+  "masala": {
+    "version": "30da9df8",
+    "frames": 120,
+    "source": {
+      "w": 640,
+      "h": 360
+    },
+    "sets": {
+      "desktop": {
+        "w": 640,
+        "h": 360,
+        "bytes": 1192150
+      }
+    }
+  }
+}

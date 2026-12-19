@@ -1,47 +1,35 @@
-# Dependencies
-/node_modules
-/.pnp
-.pnp.js
+# dependencies
+node_modules/
 
-# Production Builds
-/dist
-/build
-/out
+# build output
+dist/
+dist-ssr/
+*.local
 
-# Testing & Coverage
-/coverage
-*.lcov
-
-# Logs
-lines-debug.log*
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-
-# Environment Variables & Secrets
+# env files
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-*.pem
+.env.*
+.env*
 
-# Editor / IDE Configs
-.vscode/
+# logs
+*.log
+npm-debug.log*
+
+# editor / OS
+.vscode/*
 !.vscode/extensions.json
 .idea/
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.swp
-
-# Generated sitemap (served dynamically via /api/sitemap.xml)
-public/sitemap.xml
-
-# OS Metadata
 .DS_Store
 Thumbs.db
-.vercel
-.env*
+
+# python (image tooling)
+__pycache__/
+.venv/
+
+# image pipeline intermediates (rembg output)
+.cache/
+
+# Safe configuration template and local-only copies
+!.env.example
+/public (1)/
+/previews/

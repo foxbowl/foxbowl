@@ -1,9 +1,9 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "npm run build",
-  "outputDirectory": "build",
-  "installCommand": "npm install",
-  "rewrites": [
-    { "source": "/((?!api/|assets/|.*\\..*).*)", "destination": "/index.html" }
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/recipe", "destination": "/recipes", "permanent": true },
+    { "source": "/product", "destination": "/shop", "permanent": true },
+    { "source": "/products", "destination": "/shop", "permanent": true },
+    { "source": "/recipes/cheese-mania-makhana", "destination": "/recipes", "permanent": true }
   ]
 }
