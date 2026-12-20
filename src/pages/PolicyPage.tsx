@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router'
-import { CONTACT, whatsappUrl } from '@/data/site'
+import { CONTACT, INDIA_SHIPPING, whatsappUrl } from '@/data/site'
 import { defaults } from '@/lib/pageInfo'
 import { usePageMeta } from '@/lib/meta'
 import { allowed, enabled, toggleAnalytics } from '@/lib/analytics'
@@ -9,17 +9,19 @@ const sections = {
   '/privacy': [
     ['On this device', 'Your browser remembers your bowl, language choice and recipe checklist. Clear site data to remove them. The checkout form keeps your address in memory while the page is open.'],
     ['WhatsApp orders', 'Opening the order draft passes your name, phone, address and items to WhatsApp in a link that may appear in browser history. Send the message to share these details with Foxbowl for order confirmation and delivery.'],
-    ['Other services', 'The contact map loads from Google. WhatsApp, maps and shopping sites handle your visits under their own privacy settings.'],
+    ['Other services', 'The contact map loads from Google. WhatsApp and Google Maps handle your visits under their own privacy settings.'],
   ],
   '/terms': [
     ['Before you order', 'Check the flavour, pack size and quantity in your bowl. A seasoning jar and a makhana packet are separate products.'],
-    ['Confirmation', 'Sending a WhatsApp request starts a conversation. Check availability, final price, delivery charges and payment method with Foxbowl before confirming. This website does not collect payment.'],
+    ['Confirmation', 'Sending a WhatsApp request starts a conversation. Check availability, final price, delivery charges and payment method with Foxbowl before confirming. Cash on delivery is unavailable. Confirm payment arrangements with Foxbowl on WhatsApp.'],
     ['Product information', 'Read the label on your pack for ingredients, allergens, storage instructions and expiry dates. Contact us if you need clarification before buying.'],
   ],
   '/shipping': [
-    ['Delivery', 'Share your PIN code on WhatsApp to check delivery coverage, charges and the estimated arrival date before ordering.'],
+    ['Delivery in India', `${INDIA_SHIPPING} Send your PIN code on WhatsApp to confirm the exact charge. Cash on delivery is unavailable.`],
+    ['International delivery', 'We ship outside India too. Send us your country, postal code and product quantities on WhatsApp for delivery charges and an estimated arrival date.'],
     ['Changes and cancellations', 'To change your address, update quantities or cancel a request, contact Foxbowl with your order details as soon as possible. Ask which changes are still possible.'],
-    ['Returns and refunds', 'Check eligibility, deadlines, return costs and refund timing with Foxbowl before confirming your order. If an item is damaged, missing or incorrect, send the order details and any relevant photos so we can review it.'],
+    ['Replacements', 'Report a problem on WhatsApp within 7 days of delivery. For a damaged item, record a video showing the damage and send it with your order details. Contact us for return instructions so we can arrange a replacement.'],
+    ['Refunds', 'If a refund is approved, Foxbowl processes it within 48 hours.'],
   ],
 }
 

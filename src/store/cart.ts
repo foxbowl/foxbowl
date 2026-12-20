@@ -1,14 +1,12 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import { getProduct } from '@/data/products'
+import { stockFor } from '@/data/products'
 
 export interface CartLine {
   id: string
   slug: string
   qty: number
 }
-
-export const MAX_QTY = 20
 
 interface CartState {
   lines: CartLine[]
@@ -24,11 +22,11 @@ interface CartState {
   close: () => void
 }
 
-const clamp = (n: number) => Math.max(0, Math.min(MAX_QTY, Math.round(n)))
+const clamp = (slug: string, n: number) => Math.max(0, Math.min(stockFor(slug), Math.round(n)))
 
 function upsert(lines: CartLine[], line: CartLine): CartLine[] {
   const existing = lines.find(l => l.id === line.id)
-  return existing ? lines.map(l => (l.id === line.id ? { ...l, qty: clamp(l.qty + line.qty) } : l)) : [...lines, { ...line, qty: clamp(line.qty) }]
+  return existing ? lines.map(l => (l.id === line.id ? { ...l, qty: clamp(line.slug, l.qty + line.qty) } : l)) : [...lines, { ...line, qty: clamp(line.slug, line.qty) }]
 }
 
 export const useCart = create<CartState>()(
@@ -38,7 +36,7 @@ export const useCart = create<CartState>()(
       isOpen: false,
       lastAdded: null,
       add: (slug, qty = 1) => set(s => ({ lines: upsert(s.lines, { id: slug, slug, qty }), lastAdded: slug })),
-      setQty: (id, qty) => set(s => ({ lines: clamp(qty) <= 0 ? s.lines.filter(l => l.id !== id) : s.lines.map(l => (l.id === id ? { ...l, qty: clamp(qty) } : l)) })),
+      setQty: (id, qty) => set(s => ({ lines: clamp(id, qty) <= 0 ? s.lines.filter(l => l.id !== id) : s.lines.map(l => (l.id === id ? { ...l, qty: clamp(id, qty) } : l)) })),
       remove: id => set(s => ({ lines: s.lines.filter(l => l.id !== id) })),
       removeSent: draft => set(state => ({
         lines: state.lines.flatMap(line => {
@@ -53,13 +51,13 @@ export const useCart = create<CartState>()(
     }),
     {
       name: 'foxbowl-cart',
-      version: 2,
+      version: 3,
       partialize: s => ({ lines: s.lines }),
       // Keep existing individual purchases when retiring old catalogue entries.
       migrate: persisted => {
         const state = persisted as { lines?: Partial<CartLine>[] }
         const lines = (state?.lines ?? []).flatMap(({ slug, qty }) =>
-          slug && getProduct(slug) ? [{ id: slug, slug, qty: qty ?? 1 }] : [],
+          slug && stockFor(slug) ? [{ id: slug, slug, qty: clamp(slug, qty ?? 1) }] : [],
         )
         return { lines }
       },

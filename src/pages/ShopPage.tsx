@@ -1,6 +1,7 @@
+import { FREE_DELIVERY_MIN } from '@/data/site'
 import { useText } from '@/lib/language'
 import { useSearchParams } from 'react-router'
-import { CATEGORIES, products, familyOf } from '@/data/products'
+import { CATEGORIES, products, familyOf, formatPrice } from '@/data/products'
 import { ProductCard } from '@/components/product/ProductCard'
 import { PageIntro } from '@/components/PageIntro'
 import { defaults } from '@/lib/pageInfo'
@@ -24,7 +25,8 @@ export function ShopPage() {
   return (
     <>
       <PageIntro eyebrow={t('Shop')} title={<>{t('Makhana')} <em className="text-fox-600">{t('& powders')}</em></>}>
-        {t('Choose whole makhana, a seasoning to sprinkle on top or ground makhana for cooking.')}
+        {t('Choose roasted makhana, a seasoning to sprinkle on top or ground makhana for cooking.')}
+        <p className="mt-3 text-sm font-semibold text-green-800">{t('Free delivery in India on orders of {min} or more.').replace('{min}', formatPrice(FREE_DELIVERY_MIN))}</p>
       </PageIntro>
 
       <section className="container-site pb-24 md:pb-32" aria-label="Products">

@@ -46,9 +46,23 @@ export const COMPARISON = {
 }
 
 /* ------------------------------------------------------------------ about */
+export const INDIA_DELIVERY_ESTIMATE = 80
+export const FREE_DELIVERY_MIN = 500
+export const INDIA_SHIPPING = `Delivery across India takes about 4–5 days. Delivery is free on orders of ₹${FREE_DELIVERY_MIN} or more. Below ₹${FREE_DELIVERY_MIN}, delivery costs around ₹${INDIA_DELIVERY_ESTIMATE} and varies by city.`
+
+export const REGISTRATIONS = {
+  fssai: '10726997000074',
+  gstin: '24BBIPC9845H2ZI',
+  udyam: 'UDYAM-GJ-22-0019116',
+}
+
 export const FOUNDERS = [
-  { name: 'Divyesh Sojitra', photo: divyesh },
-  { name: 'Vaibhav Chovatiya', photo: vaibhav },
+  { name: 'Divyesh Sojitra', photo: divyesh,
+    role: 'Business growth & product development',
+    description: 'Divyesh looks for new ways to grow Foxbowl and leads the development of new foods, from the first idea to the finished product.' },
+  { name: 'Vaibhav Chovatiya', photo: vaibhav,
+    role: 'Finance & operations',
+    description: 'Vaibhav manages the accounts and finances, coordinates the team’s daily work and oversees business operations.' },
 ]
 
 /* ------------------------------------------------------------------ FAQ */
@@ -70,8 +84,8 @@ export const FAQ: { q: string; a: string }[] = [
     a: 'Yes. Makhana is naturally gluten free. Please read the ingredients on each flavour’s pack, especially the masala, if you are avoiding other allergens.',
   },
   {
-    q: 'Which flavours do you make?',
-    a: 'Four: Cheese, Peri Peri, Cream & Onion and Pudina (Mint). Each is seasoned with real spices, just enough to taste the makhana underneath.',
+    q: 'Which makhana flavours do you make?',
+    a: 'Our pouches come in Cheese, Peri Peri, Cream & Onion and Pudina (Mint). The 60 g Ready to Eat jars also come in Himalayan Salt & Pepper and Tangy Tomato.',
   },
   {
     q: 'How should I store an opened pack?',
@@ -83,7 +97,15 @@ export const FAQ: { q: string; a: string }[] = [
   },
   {
     q: 'Where do you ship, and how long does delivery take?',
-    a: 'For delivery in Surat or elsewhere in India, send your PIN code and pack size to Foxbowl on WhatsApp. We can check availability, delivery charges and timing for your address.'
+    a: `${INDIA_SHIPPING} We also ship internationally. Message us with your country and postal code for a quote and delivery time.`,
+  },
+  {
+    q: 'Can I pay on delivery?',
+    a: 'Cash on delivery is unavailable. Our team will confirm your order total and payment details on WhatsApp.',
+  },
+  {
+    q: 'What if my order arrives damaged?',
+    a: 'Record a video of the damage and send it with your order details on WhatsApp within 7 days of delivery. We will guide you through the return and replacement. Approved refunds are processed within 48 hours.',
   },
 ]
 

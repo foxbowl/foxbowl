@@ -83,7 +83,7 @@ export function ProductTools({ src, name, cover }: { src?: string; name: string;
       </button>
       <div hidden={!hovering} aria-hidden className="pointer-events-none absolute top-0 left-[calc(100%+2rem)] z-20 aspect-square w-[min(95%,calc(100dvh-10rem))] overflow-hidden rounded-[2rem] bg-white shadow-xl ring-1 ring-line">
         <div ref={detail} className="absolute top-0 left-0 aspect-square" style={{ width: 100 / lensFraction + '%' }}>
-          {hovering && <img src={src} alt="" className={cover ? 'size-full object-cover' : 'size-full object-contain p-[9%]'} />}
+          {hovering && <img src={src} alt="" className={cover ? 'size-full object-contain' : 'size-full object-contain p-[9%]'} />}
         </div>
       </div>
       <dialog data-lenis-prevent ref={dialog} aria-label={name} className="fixed inset-0 m-auto overflow-hidden rounded-3xl bg-white backdrop:bg-black/70" onClick={e => { if (e.target === dialog.current) dialog.current.close() }}>

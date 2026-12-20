@@ -7,7 +7,6 @@ import { AnimatePresence, m, useReducedMotion } from 'framer-motion'
 import {
   categoryLabel,
   productAccent,
-  FLAVOUR_LABELS,
   FLAVOUR_TASTE,
   TASTE_LABELS,
   familyOf,
@@ -19,7 +18,7 @@ import {
   type Taste,
 } from '@/data/products'
 import { PRODUCT_REVIEWS } from '@/data/site'
-import { useCart, MAX_QTY } from '@/store/cart'
+import { useCart } from '@/store/cart'
 import { ProductCard } from '@/components/product/ProductCard'
 import { Reveal, SectionHeading } from '@/components/home/Reveal'
 import lifestyleCheeseSq from '@/assets/story/square/lifestyle-cheese.webp'
@@ -53,7 +52,9 @@ function ProductView({ product: p }: { product: Product }) {
   const taste = p.family ? FLAVOUR_TASTE[p.family] : null
   const avg = PRODUCT_REVIEWS.reduce((t, r) => t + r.rating, 0) / PRODUCT_REVIEWS.length
   const roasted = p.category === 'makhana' && !!p.family
-  const related = products.filter(x => x.category === p.category && x.family !== p.family && !x.images.placeholder)
+  const related = p.category === 'ready-to-eat'
+    ? products.filter(x => x.category === p.category && x.slug !== p.slug).slice(0, 3)
+    : products.filter(x => x.category === p.category && x.family !== p.family && !x.images.placeholder)
     .filter((x, i, list) => list.findIndex(item => item.family === x.family) === i).slice(0, 3)
   const addToBowl = () => {
     add(p.slug, qty)
@@ -72,7 +73,7 @@ function ProductView({ product: p }: { product: Product }) {
   usePageMeta(p.name, p.description)
 
   const src = gallery[index]
-  const isPhoto = PHOTOS.has(src)
+  const isPhoto = PHOTOS.has(src) || !!p.images.catalogue
   const side = index === 0 ? 'front' : src === p.images.back ? 'back' : null
 
   return (
@@ -87,8 +88,8 @@ function ProductView({ product: p }: { product: Product }) {
                 <m.img
                   key={src}
                   {...(isPhoto ? { src } : packetImg(src, '(max-width: 1023px) 90vw, 600px'))}
-                  alt={side ? `${p.name}, ${side} view` : `${p.family ? FLAVOUR_LABELS[p.family] : p.name} makhana served in a bowl`}
-                  className={`absolute inset-0 h-full w-full ${isPhoto ? 'object-cover' : p.images.placeholder ? 'object-contain p-[32%] opacity-60' : 'object-contain p-[9%] mix-blend-multiply'}`}
+                  alt={side ? `${p.name}, ${side} view` : `${p.name}, image ${index + 1}`}
+                  className={`absolute inset-0 h-full w-full ${isPhoto ? 'bg-white object-contain' : p.images.placeholder ? 'object-contain p-[32%] opacity-60' : 'object-contain p-[9%] mix-blend-multiply'}`}
                   initial={reduced ? { opacity: 0 } : { opacity: 0, rotateY: side ? -70 : 0, scale: side ? 1 : 1.04 }}
                   animate={{ opacity: 1, rotateY: 0, scale: 1 }}
                   exit={reduced ? { opacity: 0 } : { opacity: 0, rotateY: side ? 70 : 0 }}
@@ -120,7 +121,7 @@ function ProductView({ product: p }: { product: Product }) {
                   aria-current={index === i}
                   className={`h-20 w-20 overflow-hidden rounded-2xl bg-cream-200 ring-2 transition-[box-shadow,opacity] md:h-24 md:w-24 ${index === i ? 'ring-fox-500' : 'opacity-70 ring-transparent hover:opacity-100'}`}
                 >
-                  <img src={packetThumb(g)} alt="" loading="lazy" className={`h-full w-full ${PHOTOS.has(g) ? 'object-cover' : 'object-contain p-2'}`} />
+                  <img src={packetThumb(g)} alt="" loading="lazy" className={`h-full w-full ${PHOTOS.has(g) || p.images.catalogue ? 'bg-white object-contain' : 'object-contain p-2'}`} />
                 </button>
               </li>
             ))}
@@ -142,11 +143,11 @@ function ProductView({ product: p }: { product: Product }) {
           {roasted && <a href="#reviews" className="mt-3 inline-flex items-center gap-2 text-sm text-ink-soft hover:text-fox-600">
             {t('View reviews')}
           </a>}
-          <div className="mt-6"><ProductPrice product={p} large /></div>
+          {p.price != null && <div className="mt-6"><ProductPrice product={p} large /></div>}
           <p className="mt-6 text-lg leading-relaxed text-ink-soft">{p.description}</p>
 
           {/* size */}
-          <fieldset className="mt-8">
+          {family.length > 1 && <fieldset className="mt-8">
             <legend className="eyebrow text-ink-soft">{t('Size')}</legend>
             <div className="mt-3 flex flex-wrap gap-2">
               {family.map(f => (
@@ -164,17 +165,20 @@ function ProductView({ product: p }: { product: Product }) {
                 </Link>
               ))}
             </div>
-          </fieldset>
+          </fieldset>}
 
           {/* quantity + add */}
-          <div ref={buyRef} className="mt-8 flex flex-wrap items-center gap-4">
-            <QtyStepper qty={qty} setQty={setQty} />
+          {p.stock != null && <div ref={buyRef} className="mt-8 flex flex-wrap items-center gap-4">
+            <QtyStepper max={p.stock} qty={qty} setQty={setQty} />
             <button type="button" className="btn btn-primary flex-1 justify-center sm:flex-none sm:px-10" onClick={addToBowl}>
               {t('Add to bowl')}
             </button>
-          </div>
+          </div>}
 
-          <BuyLinks product={p} />
+          <BuyLinks product={p} qty={qty} />
+          <Link to="/shipping" className="mt-4 inline-block text-sm text-ink-soft underline underline-offset-4">
+            {t('4–5 days in India · No COD')} →
+          </Link>
 
           {p.nutrition && <ul className="mt-8 grid grid-cols-2 gap-3 text-sm">
             {['14g protein per 100g', 'Roasted, never fried', 'No palm oil', 'Gluten free'].map(b => (
@@ -302,7 +306,7 @@ function ProductView({ product: p }: { product: Product }) {
 
       {/* mobile sticky add to cart */}
       <AnimatePresence>
-        {showSticky && (
+        {showSticky && p.price != null && (
           <m.div
             className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-cream-50/95 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden"
             initial={{ y: '100%' }}
@@ -327,7 +331,7 @@ function ProductView({ product: p }: { product: Product }) {
   )
 }
 
-function QtyStepper({ qty, setQty }: { qty: number; setQty: (fn: (q: number) => number) => void }) {
+function QtyStepper({ max, qty, setQty }: { max: number; qty: number; setQty: (fn: (q: number) => number) => void }) {
   return (
     <div className="flex items-center rounded-full bg-cream-50 ring-1 ring-line">
       <button type="button" className="grid h-12 w-12 place-items-center rounded-full hover:bg-cream-200 disabled:opacity-40" disabled={qty <= 1} onClick={() => setQty(q => Math.max(1, q - 1))} aria-label="Decrease quantity">
@@ -336,7 +340,7 @@ function QtyStepper({ qty, setQty }: { qty: number; setQty: (fn: (q: number) => 
       <span className="w-8 text-center tabular-nums" aria-live="polite" aria-label={`Quantity ${qty}`}>
         {qty}
       </span>
-      <button type="button" className="grid h-12 w-12 place-items-center rounded-full hover:bg-cream-200 disabled:opacity-40" disabled={qty >= MAX_QTY} onClick={() => setQty(q => Math.min(MAX_QTY, q + 1))} aria-label="Increase quantity">
+      <button type="button" className="grid h-12 w-12 place-items-center rounded-full hover:bg-cream-200 disabled:opacity-40" disabled={qty >= max} onClick={() => setQty(q => Math.min(max, q + 1))} aria-label="Increase quantity">
         +
       </button>
     </div>

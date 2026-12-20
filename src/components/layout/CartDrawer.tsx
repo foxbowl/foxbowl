@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { AnimatePresence, m, useReducedMotion } from 'framer-motion'
 import { Link } from 'react-router'
-import { useCart, MAX_QTY } from '@/store/cart'
-import { formatPrice } from '@/data/products'
+import { useCart } from '@/store/cart'
+import { formatPrice, stockFor } from '@/data/products'
 import { cartTotals } from '@/lib/cartLine'
 import { getLenis } from '@/lib/lenis'
 import { CartTotals } from './CartTotals'
@@ -116,7 +116,7 @@ export function CartDrawer() {
                                 <span className="w-7 text-center text-sm tabular-nums" aria-live="polite">
                                   {line.qty}
                                 </span>
-                                <button type="button" disabled={line.qty >= MAX_QTY} className="grid h-9 w-9 place-items-center rounded-full hover:bg-cream-200 disabled:opacity-40" onClick={() => setQty(line.id, line.qty + 1)} aria-label={`One more ${view.title}`}>
+                                <button type="button" disabled={line.qty >= stockFor(line.slug)} className="grid h-9 w-9 place-items-center rounded-full hover:bg-cream-200 disabled:opacity-40" onClick={() => setQty(line.id, line.qty + 1)} aria-label={`One more ${view.title}`}>
                                   +
                                 </button>
                               </div>

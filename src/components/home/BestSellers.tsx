@@ -30,8 +30,8 @@ export function BestSellers() {
                   <div className="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-gradient-to-b from-cream-200 to-cream-300/70 shadow-[0_30px_60px_-35px_rgba(92,52,39,0.55)]">
                     <div aria-hidden className="absolute inset-x-[12%] bottom-[8%] h-[10%] rounded-[50%] bg-cocoa-900/15 blur-xl" />
                     {p.badge && <span className="absolute left-4 top-4 z-10 rounded-full bg-cream-50 px-3 py-1 text-xs font-semibold text-cocoa-700">{p.badge}</span>}
-                    <img {...packetImg(p.images.front, CARD_SIZES)} alt={p.name} loading="lazy" decoding="async" className={`absolute inset-0 h-full w-full object-contain p-9 transition-[opacity,transform] duration-700 ease-soft group-hover:scale-[1.04] ${p.images.back ? "group-hover:opacity-0" : "mix-blend-multiply"} ${p.images.placeholder ? "scale-50 opacity-60" : ""}`} />
-                    {p.images.back && <img {...packetImg(p.images.back, CARD_SIZES)} alt="" aria-hidden loading="lazy" decoding="async" className="absolute inset-0 h-full w-full scale-[1.03] object-contain p-9 opacity-0 transition-[opacity,transform] duration-700 ease-soft group-hover:scale-100 group-hover:opacity-100" />}
+                    <img {...packetImg(p.images.front, CARD_SIZES)} alt={p.name} loading="lazy" decoding="async" className={`absolute inset-0 h-full w-full object-contain mix-blend-multiply p-9 transition-[opacity,transform] duration-700 ease-soft group-hover:scale-[1.04] ${p.images.back ? "group-hover:opacity-0" : ""} ${p.images.placeholder ? "scale-50 opacity-60" : ""}`} />
+                    {p.images.back && <img {...packetImg(p.images.back, CARD_SIZES)} alt="" aria-hidden loading="lazy" decoding="async" className="absolute inset-0 h-full w-full scale-[1.03] object-contain mix-blend-multiply p-9 opacity-0 transition-[opacity,transform] duration-700 ease-soft group-hover:scale-100 group-hover:opacity-100" />}
                   </div>
                   <div className="mt-5 flex items-start justify-between gap-4 px-1">
                     <div>

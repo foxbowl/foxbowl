@@ -1,18 +1,11 @@
-import peri from '@/assets/hero/peri.webp'
-import mint from '@/assets/hero/mint.webp'
-import onion from '@/assets/hero/onion.webp'
-import cheddarJar from '@/assets/hero/cheddar-jar.webp'
-import periJar from '@/assets/hero/peri-jar.webp'
-import mintJar from '@/assets/hero/mint-jar.webp'
-import logo from '@/assets/brand/logo.webp'
 import packetFront from '@/assets/packets/packet-front.webp'
 import packetBack from '@/assets/packets/packet-back.webp'
-import packet100g from '@/assets/packets/packet-100g.webp'
 import lifestyleCheeseSq from '@/assets/story/square/lifestyle-cheese.webp'
 import lifestyleClassicSq from '@/assets/story/square/lifestyle-classic.webp'
 
 export const CATEGORIES = [
   { id: 'makhana', label: 'Makhana' },
+  { id: 'ready-to-eat', label: 'Ready to Eat' },
   { id: 'seasoning', label: 'Seasoning Powders' },
   { id: 'makhana-powder', label: 'Makhana Powder' },
 ] as const
@@ -45,12 +38,13 @@ export interface Product {
   description: string
   fullDescription: string
   weight: string
-  grams: number
-  /** INR. null until the client confirms pricing. */
+  grams: 60 | 100 | 200
   price: number | null
   mrp: number | null
+  stock: number | null
   badge?: string
   images: {
+    catalogue?: boolean
     front: string
     /** shown on hover in the shop and in the front/back toggle */
     back?: string
@@ -61,11 +55,6 @@ export interface Product {
   ingredients?: string
   storage: string
   nutrition?: NutritionRow[]
-  links: {
-    amazon: string | null
-    flipkart: string | null
-    meesho: string | null
-  }
 }
 
 /* Existing Cheese Mania pouch details only. */
@@ -96,6 +85,7 @@ export const FLAVOUR_LABELS: Record<Flavour, string> = {
 }
 export const FLAVOURS = Object.keys(FLAVOUR_LABELS) as Flavour[]
 
+export const stockFor = (slug: string) => getProduct(slug)?.stock ?? 0
 export const getProduct = (slug: string) => products.find(p => p.slug === slug)
 
 /** Packet colour accents (also used for the story's flavour chips). */
@@ -111,44 +101,56 @@ export const FLAVOUR_TASTE: Record<Flavour, Taste> = {
 export const TASTE_LABELS: Record<keyof Taste, string> = { heat: 'Heat', tang: 'Tang', savoury: 'Savoury', freshness: 'Freshness' }
 
 
+const photos = import.meta.glob<string>('/src/assets/catalogue/*/*.webp', { eager: true, import: 'default' })
+
+function catalogueImages(slug: string): Product['images'] {
+  const dir = '/src/assets/catalogue/' + slug + '/'
+  const front = photos[dir + 'front.webp']
+  if (!front) throw new Error('Missing front photo for ' + slug)
+  const back = photos[dir + 'back.webp']
+  const details = Object.keys(photos).filter(k => k.startsWith(dir + 'detail-') && !k.endsWith('-sm.webp')).sort()
+  return { catalogue: true, front, back, gallery: [front, ...(back ? [back] : []), ...details.map(k => photos[k])] }
+}
+
+function packDetails(grams: Product['grams']) {
+  const price = grams === 200 ? 290 : 150
+  return { grams, weight: grams + ' g', price, mrp: price, stock: 100 }
+}
+
 type Listing = Pick<Product, 'slug' | 'name' | 'category' | 'family' | 'grams' | 'highlight' | 'description' | 'fullDescription'>
 
-function listing(data: Listing, photo?: string): Product {
-  const front = photo ?? logo
+function listing(data: Listing): Product {
   return {
     ...data,
-    weight: `${data.grams} g`,
-    price: null,
-    mrp: null,
+    ...packDetails(data.grams),
     storage: 'Store in a cool, dry place and close tightly after use.',
-    images: { front, gallery: [front], placeholder: !photo },
-    links: { amazon: null, meesho: null, flipkart: null },
+    images: catalogueImages(data.slug),
   }
 }
 
 const pouches = ([
-  ['peri-peri', peri, 'Spicy and tangy'],
-  ['pudina', mint, 'Cool mint'],
-  ['cream-onion', onion, 'Creamy and savoury'],
-] as const).flatMap(([family, photo, highlight]) =>
-  [100, 200].map(grams => listing({
+  ['peri-peri', 'Spicy and tangy'],
+  ['pudina', 'Cool mint'],
+  ['cream-onion', 'Creamy and savoury'],
+] as const).flatMap(([family, highlight]) =>
+  ([100, 200] as const).map(grams => listing({
     slug: `${family}-makhana${grams === 100 ? '' : '-200g'}`,
     family, category: 'makhana', grams, highlight,
     name: `${FLAVOUR_LABELS[family]} Makhana, ${grams}g`,
     description: `Roasted makhana with a sachet of ${FLAVOUR_LABELS[family]} seasoning.`,
     fullDescription: 'Open the pouch, sprinkle in as much of the seasoning as you like and shake to coat the makhana.',
-  }, grams === 100 ? photo : undefined)),
+  })),
 )
 
 const jars = ([
-  ['cheese', 'Cheddar Cheese', cheddarJar, 'A rich cheddar finish for makhana, popcorn and fries.'],
-  ['peri-peri', 'Peri Peri', periJar, 'Add a spicy, tangy kick to makhana, fries or grilled vegetables.'],
-  ['pudina', 'Pudina', mintJar, 'A cool mint seasoning for makhana, chaat and raita.'],
-] as const).map(([family, label, photo, description]) => listing({
+  ['cheese', 'Cheddar Cheese', 'A rich cheddar finish for makhana, popcorn and fries.'],
+  ['peri-peri', 'Peri Peri', 'Add a spicy, tangy kick to makhana, fries or grilled vegetables.'],
+  ['pudina', 'Pudina', 'A cool mint seasoning for makhana, chaat and raita.'],
+] as const).map(([family, label, description]) => listing({
   slug: `${family}-seasoning-100g`, family, category: 'seasoning', grams: 100,
   name: `${label} Powder, 100g`, highlight: 'Seasoning jar', description,
   fullDescription: 'This jar contains seasoning only. Sprinkle a little over your snack, toss and adjust to taste.',
-}, photo))
+}))
 
 export const products: Product[] = [
   {
@@ -160,19 +162,10 @@ export const products: Product[] = [
     description:
       'Slow-roasted makhana seasoned with a pinch of Himalayan pink salt, plus a Cheese Mania Masala sachet to toss in when you want more.',
     fullDescription: FULL_DESC,
-    weight: '200 g',
-    grams: 200,
-    price: null,
-    mrp: null,
+    ...packDetails(200),
     badge: 'Bestseller',
     images: { front: packetFront, back: packetBack, gallery: [packetFront, packetBack, lifestyleCheeseSq, lifestyleClassicSq] },
     ...CHEESE_DETAILS,
-    links: {
-      amazon: 'https://amzn.in/d/08kLacBV',
-      flipkart: null,
-      meesho:
-        'https://www.meesho.com/foxbowl-cheese-masala-makhana-lotus-pops-healthy-snacks-naturally-fat-free-quality-trust-jumbo-size-200gm/p/dzwnca?ms=2&source=Meri+Shop',
-    },
   },
   {
     slug: 'roasted-makhana-100g',
@@ -183,29 +176,27 @@ export const products: Product[] = [
     description:
       'Our everyday pouch: slow-roasted makhana with Himalayan pink salt and a Cheese Mania Masala sachet. Just right for one or two.',
     fullDescription: FULL_DESC,
-    weight: '100 g',
-    grams: 100,
-    price: null,
-    mrp: null,
-    images: { front: packet100g, gallery: [packet100g, lifestyleClassicSq, lifestyleCheeseSq] },
+    ...packDetails(100),
+    images: catalogueImages('roasted-makhana-100g'),
     ...CHEESE_DETAILS,
-    links: {
-      amazon: 'https://www.amazon.in/dp/B0GPX65PTT',
-      flipkart: null,
-      meesho:
-        'https://www.meesho.com/foxbowl-high-protein-rosted-makhana-100g-healthy-snack-roasted-crunchy-with-cheese-masala-pouch/p/cwvzdi?ms=2&source=Meri+Shop',
-    },
   },
   ...pouches.filter(p => p.grams === 100),
+  ...([
+    ['cheese', 'Cheese'],
+    ['cream-onion', 'Cream & Onion'],
+    ['pudina', 'Pudina'],
+    ['himalayan-salt-pepper', 'Himalayan Salt & Pepper'],
+    ['peri-peri', 'Peri Peri'],
+    ['tangy-tomato', 'Tangy Tomato'],
+  ] as const).map(([id, flavour]) => listing({
+    slug: 'ready-to-eat-' + id + '-60g', category: 'ready-to-eat', family: null, grams: 60,
+    name: flavour + ' Makhana Jar, 60g', highlight: 'Ready to Eat',
+    description: 'Ready-to-eat ' + flavour + ' makhana in a 60 g jar.',
+    fullDescription: 'Enjoy as a snack straight from the jar. Close the lid after serving to keep the makhana crisp.',
+  })),
   ...jars,
   ...pouches.filter(p => p.grams === 200),
-  listing({
-    slug: 'jumbo-phool-makhana-500g', name: 'Jumbo Phool Makhana, 500g',
-    category: 'makhana', family: null, grams: 500, highlight: 'Plain fox nuts',
-    description: 'Whole, unseasoned makhana for roasting or cooking.',
-    fullDescription: 'Roast in a pan and season to taste, or add to curries and kheer.',
-  }),
-  ...[100, 200].map(grams => listing({
+  ...([100, 200] as const).map(grams => listing({
     slug: `makhana-powder-${grams}g`, name: `Makhana Powder, ${grams}g`,
     category: 'makhana-powder', family: null, grams, highlight: 'Fox nut flour',
     description: 'Finely ground makhana for cooking and baking.',
@@ -216,7 +207,7 @@ export const products: Product[] = [
 export const categoryLabel = (p: Product) => CATEGORIES.find(c => c.id === p.category)!.label
 export const productAccent = (p: Product) => p.family ? FLAVOUR_ACCENT[p.family] : '#da933f'
 export const familyOf = (p: Product) =>
-  products.filter(x => x.category === p.category && x.family === p.family).sort((a, b) => a.grams - b.grams)
+  p.category === 'ready-to-eat' ? [p] : products.filter(x => x.category === p.category && x.family === p.family).sort((a, b) => a.grams - b.grams)
 export const sizeLabel = (p: Product) => p.weight
 
 export const formatPrice = (p: number | null) =>

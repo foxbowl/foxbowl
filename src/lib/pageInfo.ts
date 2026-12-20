@@ -5,12 +5,12 @@ import lifestyle from '@/assets/story/square/lifestyle-cheese.webp'
 
 export const origin = 'https://www.foxbowl.in'
 export const defaults = {
-  '/': ['Foxbowl | Roasted Makhana & Seasonings in Surat, India', 'Explore Foxbowl roasted makhana, plain phool makhana and seasoning jars. Choose Cheese, Peri Peri, Pudina or Cream & Onion and order from Surat, Gujarat.'],
+  '/': ['Foxbowl | Roasted Makhana & Seasonings in Surat, India', 'Explore Foxbowl roasted makhana, makhana powder and seasoning jars. Choose Cheese, Peri Peri, Pudina or Cream & Onion and order from Surat, Gujarat.'],
   '/contact': ['Makhana Seller in Surat, Gujarat | Foxbowl', 'Contact Foxbowl in Nana Varachha, Surat for makhana and seasonings. Find our address, phone, map and WhatsApp ordering details.'],
   '/privacy': ['Privacy Policy', 'How Foxbowl handles your cart, preferences and delivery details.'],
   '/terms': ['Terms & Conditions', 'How to request and confirm an order with Foxbowl.'],
-  '/shipping': ['Shipping, returns & refunds', 'Check delivery options and contact Foxbowl for help with an order.'],
-  '/shop': ['Buy Makhana Online in India | Foxbowl', 'Compare Foxbowl roasted makhana flavours, plain fox nuts, seasoning powders and makhana flour. Choose a pack size and check delivery to your PIN code.'],
+  '/shipping': ['Shipping, replacements & refunds', 'Check delivery options and contact Foxbowl for help with an order.'],
+  '/shop': ['Buy Makhana Online in India | Foxbowl', 'Compare Foxbowl roasted makhana flavours, ready-to-eat 60g jars, seasoning powders and makhana flour. Choose a pack size and check delivery to your PIN code.'],
   '/recipes': ['Cheese Mania Makhana Recipe', 'Make crunchy cheese makhana in four steps. Read the recipe in Gujarati, Marathi, Tamil, Bangla, Telugu or English.'],
 } as const
 
@@ -57,7 +57,10 @@ export function pageInfo(path: string, title: string, description: string) {
       '@type': 'Product', name: product.name, category: categoryLabel(product), description, url,
       brand: { '@type': 'Brand', name: 'Foxbowl' },
       image: product.images.placeholder ? undefined : image,
-      offers: product.price == null ? undefined : { '@type': 'Offer', price: product.price, priceCurrency: 'INR', url },
+      offers: product.price == null || product.stock == null ? undefined : {
+        '@type': 'Offer', price: product.price, priceCurrency: 'INR', url,
+        availability: product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+      },
     })
     graph.push({
       '@type': 'BreadcrumbList', itemListElement: [

@@ -79,6 +79,10 @@ export function CheckoutPage() {
     <section className="container-site pt-28 pb-24 md:pt-36">
       <p className="eyebrow text-fox-600">{review ? '02 / 02' : '01 / 02'} · {t('Checkout')}</p>
       <h1 id="order-title" tabIndex={-1} className="mt-3 mb-9 text-4xl outline-none md:text-6xl">{t(review ? 'Review your order' : 'Delivery details')}</h1>
+      {!review && <a href={whatsappOrderUrl(lines, undefined, true)} target="_blank" rel="noopener noreferrer"
+        className="mb-6 inline-block text-sm font-semibold text-green-900 underline underline-offset-4">
+        {t('Outside India? Get a shipping quote on WhatsApp')} ↗
+      </a>}
       <div className="grid items-start gap-8 lg:grid-cols-[1.2fr_1fr]">
         {review ? (
           <div className="rounded-3xl bg-cream-50 p-6 ring-1 ring-line sm:p-9">

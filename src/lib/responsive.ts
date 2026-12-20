@@ -3,7 +3,7 @@
  * `packetImg(url)` turns a full-size import into src/srcSet/sizes so cards download the small file
  * and only large, high-DPI views pick the full one. Non-packet URLs pass through unchanged.
  */
-const files = import.meta.glob<string>('/src/assets/packets/packet-*.webp', { eager: true, import: 'default' })
+const files = import.meta.glob<string>(['/src/assets/packets/packet-*.webp', '/src/assets/catalogue/*/*.webp'], { eager: true, import: 'default' })
 
 const smallFor = new Map<string, string>()
 for (const [path, url] of Object.entries(files)) {

@@ -56,9 +56,8 @@ export function animateRange(track: HTMLElement) {
       items.forEach((el, i) => {
         const jar = i === scene.jar
         const visible = jar || i === scene.pack
-        // The orange pouch sits left of centre in the original square photo.
-        const dx = jar ? .22 : scene.jar === null ? -.02 : i === 2 ? -.024 : -.16
-        const size = jar ? (i === 5 ? .76 : .7) : i === 3 ? .95 : 1.04
+        const dx = jar ? .22 : scene.jar === null ? -.02 : -.16
+        const size = jar ? (i === 5 ? .76 : .7) : i === 2 || i === 3 ? .95 : 1.04
         tl.to(el, {
           x: () => stage.clientWidth / 2 - center(el, 'x') + unit() * (visible ? dx : i % 2 ? .78 : -.78),
           y: () => Math.max(stage.clientHeight * .60, stage.clientHeight / 2 + 58) - center(el, 'y') + unit() * (jar ? .15 : 0),

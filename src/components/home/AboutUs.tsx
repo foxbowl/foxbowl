@@ -9,15 +9,13 @@ export function AboutUs() {
       <div className="container-site">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <div>
-            <SectionHeading id="about-title" eyebrow="About us" title={<>A family snack, <em className="text-fox-600">from Bihar’s ponds</em>.</>} />
+            <SectionHeading id="about-title" eyebrow="About us" title={<>The vision behind <em className="text-fox-600">Foxbowl</em></>} />
             <Reveal delay={0.1} className="mt-6 space-y-4 text-lg text-ink-soft">
               <p>
-                Foxbowl is a <Link to="/contact" className="underline underline-offset-4">makhana seller in Surat</Link>, Gujarat, India. Our makhana comes from the ponds of Bihar.
-                The seeds are gathered, dried and roasted until they pop into light, crunchy bites.
+                Divyesh Sojitra and Vaibhav Chovatiya launched the Foxbowl brand on 1 January 2026 in <Link to="/contact" className="underline underline-offset-4">Surat, Gujarat</Link> to make healthier food choices part of everyday life across India.
               </p>
               <p>
-                At Foxbowl, you choose the finish. Open a pouch, sprinkle in a little seasoning
-                from the sachet and give it a shake. Keep it mild or turn up the heat.
+                They began with makhana from the ponds of Bihar. Each pouch comes with a separate seasoning sachet, so you can choose how much flavour to add. The founders plan to bring that same attention to taste and quality to a wider range of foods.
               </p>
               <p className="font-display text-2xl italic text-cocoa-700">हर दाने में माँ का प्यार</p>
             </Reveal>
@@ -29,10 +27,7 @@ export function AboutUs() {
         </div>
 
         <h2 id="founders" className="mt-20 text-center text-4xl md:text-5xl">Meet our <em className="text-fox-600">founders</em></h2>
-        <p className="mx-auto mt-5 max-w-2xl text-center text-lg text-ink-soft">
-          Divyesh Sojitra and Vaibhav Chovatiya are the co-founders of Foxbowl in Surat, Gujarat.
-          Their range brings together whole makhana, flavoured pouches and seasoning jars for home kitchens.
-        </p>
+
         <ul className="mx-auto mt-10 grid max-w-3xl gap-10 sm:grid-cols-2">
           {FOUNDERS.map((f, i) => (
             <Reveal as="li" key={f.name} delay={i * 0.08} className="text-center">
@@ -40,6 +35,8 @@ export function AboutUs() {
                 className="mx-auto aspect-square w-full max-w-xs rounded-[2rem] object-cover shadow-lg" />
               <h3 className="mt-5 text-3xl">{f.name}</h3>
               <p className="eyebrow mt-2 text-fox-600">Co-founder</p>
+              <p className="mt-4 font-semibold">{f.role}</p>
+              <p className="mx-auto mt-2 max-w-sm leading-relaxed text-ink-soft">{f.description}</p>
             </Reveal>
           ))}
         </ul>

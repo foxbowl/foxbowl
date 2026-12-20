@@ -1,6 +1,6 @@
 import { useText } from '@/lib/language'
 import { Link } from 'react-router'
-import { CONTACT, SOCIALS } from '@/data/site'
+import { CONTACT, REGISTRATIONS, SOCIALS } from '@/data/site'
 import { CATEGORIES } from '@/data/products'
 import { SOCIAL_ICON } from '@/components/icons/SocialIcons'
 
@@ -61,6 +61,12 @@ export function Footer() {
         <a href={`mailto:${CONTACT.email}`} className="hover:text-cream-50">{CONTACT.email}</a>
         <a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`} className="hover:text-cream-50 sm:text-center">{CONTACT.phone}</a>
         <a href={CONTACT.mapsUrl} target="_blank" rel="noopener noreferrer" className="hover:text-cream-50 sm:text-right">{CONTACT.location}</a>
+      </div>
+
+      <div className="container-site relative flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-cream-100/10 py-5 text-sm text-cream-200/80">
+        <span>FSSAI Licence No. {REGISTRATIONS.fssai}</span>
+        <span>GSTIN {REGISTRATIONS.gstin}</span>
+        <span>Udyam {REGISTRATIONS.udyam}</span>
       </div>
 
       {/* big outlined wordmark */}

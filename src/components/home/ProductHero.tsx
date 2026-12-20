@@ -6,20 +6,20 @@ import { getLenis } from '@/lib/lenis'
 import { animateRange, flavours } from './animateRange'
 import leaf from '@/assets/hero/mint-leaf.webp'
 import dust from '@/assets/hero/chilli-dust.webp'
-import onion from '@/assets/hero/onion.webp'
-import peri from '@/assets/hero/peri.webp'
-import cheese from '@/assets/hero/cheese.webp'
-import mint from '@/assets/hero/mint.webp'
-import cheddarJar from '@/assets/hero/cheddar-jar.webp'
-import periJar from '@/assets/hero/peri-jar.webp'
-import mintJar from '@/assets/hero/mint-jar.webp'
+import onion from '@/assets/catalogue/cream-onion-makhana/front.webp'
+import peri from '@/assets/catalogue/peri-peri-makhana/front.webp'
+import cheese from '@/assets/catalogue/roasted-makhana-100g/front.webp'
+import mint from '@/assets/catalogue/pudina-makhana/front.webp'
+import cheddarJar from '@/assets/catalogue/cheese-seasoning-100g/front.webp'
+import periJar from '@/assets/catalogue/peri-peri-seasoning-100g/front.webp'
+import mintJar from '@/assets/catalogue/pudina-seasoning-100g/front.webp'
 import garnish from '@/assets/hero/garnish.webp'
 import puff from '@/assets/cutouts/makhana-1.webp'
 import puff2 from '@/assets/cutouts/makhana-2.webp'
 import './ProductHero.css'
 
-const mobile = import.meta.glob<string>('/src/assets/hero/mobile/*.webp', { eager: true, import: 'default' })
-const lineup = { onion, peri, cheese, mint, 'cheddar-jar': cheddarJar, 'peri-jar': periJar, 'mint-jar': mintJar }
+const mobile = import.meta.glob<string>('/src/assets/hero/mobile/{garnish,chilli-dust}.webp', { eager: true, import: 'default' })
+const lineup = [onion, peri, cheese, mint, cheddarJar, periJar, mintJar]
 
 const ingredients = {
   cheese: ['cheddar', 'cubes'],
@@ -86,12 +86,9 @@ export function ProductHero() {
             <Link to="/shop">{t('Explore products')} <span aria-hidden="true">→</span></Link>
           </div>
           <div className="range-art" role="img" aria-label="Cream and Onion, Peri Peri, Cheese and Pudina makhana with Cheddar Cheese, Peri Peri and Pudina seasoning jars">
-            {Object.entries(lineup).map(([name, src]) =>
+            {lineup.map(src =>
               <div className="range-item" key={src}><div className="range-depth">
-                <picture>
-                  <source media="(max-width: 767px)" srcSet={mobile[`/src/assets/hero/mobile/${name}.webp`]} />
-                  <img src={src} width="900" height="900" alt="" />
-                </picture>
+                <img src={src} width="1254" height="1254" alt="" />
               </div></div>
             )}
             <div className="range-shadow" />
