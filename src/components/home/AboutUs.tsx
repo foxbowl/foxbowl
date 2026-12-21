@@ -12,7 +12,7 @@ export function AboutUs() {
             <SectionHeading id="about-title" eyebrow="About us" title={<>The vision behind <em className="text-fox-600">Foxbowl</em></>} />
             <Reveal delay={0.1} className="mt-6 space-y-4 text-lg text-ink-soft">
               <p>
-                Divyesh Sojitra and Vaibhav Chovatiya launched the Foxbowl brand on 1 January 2026 in <Link to="/contact" className="underline underline-offset-4">Surat, Gujarat</Link> to make healthier food choices part of everyday life across India.
+                {FOUNDERS[0].name} and {FOUNDERS[1].name} launched the Foxbowl brand on 1 January 2026 in <Link to="/contact" className="underline underline-offset-4">Surat, Gujarat</Link> to make healthier food choices part of everyday life across India.
               </p>
               <p>
                 They began with makhana from the ponds of Bihar. Each pouch comes with a separate seasoning sachet, so you can choose how much flavour to add. The founders plan to bring that same attention to taste and quality to a wider range of foods.

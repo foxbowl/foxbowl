@@ -48,8 +48,8 @@ export function sharePages(root: string): Plugin {
           }
           const content = render(page.path)
             .replace(/<link rel="preload" as="image"[^>]*>/g, '')
-            .replace(/\/(?:src\/)?assets\/[a-zA-Z0-9_.\/-]+\.(?:webp|png|jpe?g|svg)/g, url => {
-              const built = assets.get(url)
+            .replace(/\/(?:src\/)?assets\/(?:[a-zA-Z0-9_.\/%-]|&amp;)+\.(?:webp|png|jpe?g|svg)/g, url => {
+              const built = assets.get(decodeURI(url.replaceAll('&amp;', '&')))
               if (!built) throw new Error('Unresolved prerender asset ' + url)
               return built
             })

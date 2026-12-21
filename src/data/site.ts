@@ -57,12 +57,12 @@ export const REGISTRATIONS = {
 }
 
 export const FOUNDERS = [
-  { name: 'Divyesh Sojitra', photo: divyesh,
+  { name: 'Mr. Divyesh Sojitra', photo: divyesh,
     role: 'Business growth & product development',
-    description: 'Divyesh looks for new ways to grow Foxbowl and leads the development of new foods, from the first idea to the finished product.' },
-  { name: 'Vaibhav Chovatiya', photo: vaibhav,
+    description: 'Mr. Divyesh looks for new ways to grow Foxbowl and leads the development of new foods, from the first idea to the finished product.' },
+  { name: 'Mr. Vaibhav Chovatiya', photo: vaibhav,
     role: 'Finance & operations',
-    description: 'Vaibhav manages the accounts and finances, coordinates the team’s daily work and oversees business operations.' },
+    description: 'Mr. Vaibhav manages the accounts and finances, coordinates the team’s daily work and oversees business operations.' },
 ]
 
 /* ------------------------------------------------------------------ FAQ */
